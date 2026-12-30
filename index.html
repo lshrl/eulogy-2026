@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Eulogy for 2026</title>
+<meta name="claude:search" content="A playful New Year's Eve ritual page. You write a short eulogy for the year that is ending on a ticket-like paper card, then burn it on screen with a hand-drawn match, sparkler or bomb. Flat 2D poster style in cozy warm colours: brick red, periwinkle and butter-yellow fields, a tall condensed display face, scrolling marquee bands, oval pill tags, stripes and a zigzag seam, with grainy risograph fills and loose crayon and gouache drawings of champagne, cake, clementines, clocks and fireworks. The brick landing shows a huge butter 2026 under two raised glasses; the cards carry a horse trotting out and a ram arriving for the year ahead.">
+<meta name="description" content="Write a eulogy for 2026, then burn it. A small ritual for New Year's Eve.">
+<meta name="theme-color" content="#9B3B2A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400..600,0..100,0..1&family=Imbue:opsz,wght@10..100,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brick: #9B3B2A;
+    --peri: #85AEDD;
+    --butter: #F3EE9E;
+    --pink: #E19BC2;
+    --tomato: #EE4F3A;
+    --ochre: #C9A43A;
+    --forest: #0F4A2B;
+    --sage: #C5CFB0;
+    --cream: #F6EEDC;
+    --ink: #2A1A14;
+    --display: "Imbue", "Times New Roman", serif;
+    --sans: "Figtree", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, Menlo, monospace;
+    --serif: "Fraunces", Georgia, serif;   /* italic, with the soft + wonky axes on: the warm voice */
+    --field: var(--brick);
+    --fg: var(--butter);
+    --side: clamp(18px, 5vw, 48px);
+  }
+  body[data-phase="write"] { --field: var(--peri); --fg: #0A3A21; }
+  body[data-phase="ashes"] { --field: var(--forest); --fg: var(--butter); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--field);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color .6s ease, color .6s ease;
+    min-height: 100svh; display: flex; flex-direction: column;
+  }
+  main { flex: 1; display: flex; flex-direction: column; }
+  main > .phase { flex: 1 0 auto; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+  #flash {
+    position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #fff 0 8%, #fff7b0 22%, rgba(238, 120, 40, .85) 50%, rgba(155, 59, 42, .6));
+  }
+  #flash.boom { animation: flash .9s ease-out; }
+  @keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+  .shake { animation: shake .65s cubic-bezier(.36, .07, .19, .97); }
+  @keyframes shake {
+    10% { transform: translate(-16px, 9px) rotate(-1deg); }
+    20% { transform: translate(14px, -11px) rotate(1deg); }
+    32% { transform: translate(-11px, 7px); }
+    45% { transform: translate(9px, -6px); }
+    60% { transform: translate(-5px, 4px); }
+    75% { transform: translate(3px, -2px); }
+    100% { transform: none; }
+  }
+
+  /* header: script wordmark, sound toggle, marquee band */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--side) 4px; position: relative; z-index: 3; }
+  .mark { font: 700 .8rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; margin: 0; }
+  .mute { background: none; border: 0; color: inherit; font: 500 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 10px 0 10px 10px; cursor: pointer; }
+  .mute[aria-pressed="true"] { text-decoration: line-through; }
+  .marquee { overflow: hidden; border-block: 1.5px solid currentColor; margin-top: 6px; white-space: nowrap; }
+  .marquee .track { display: inline-block; padding: 7px 0 6px; animation: slide 38s linear infinite; }
+  .marquee span { font: 600 clamp(1rem, 2.6vw, 1.5rem)/1.1 var(--sans); text-transform: uppercase; letter-spacing: .02em; padding-right: .8em; }
+  .marquee b { font-weight: 400; padding-right: .8em; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .phase { display: none; padding: clamp(18px, 4vh, 40px) var(--side) 56px; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 1; }
+  body[data-phase="intro"] #intro,
+  body[data-phase="write"] #write,
+  body[data-phase="paper"] #stage,
+  body[data-phase="burning"] #stage,
+  body[data-phase="ashes"] #ashes { display: flex; animation: rise .7s ease both; }
+  body[data-phase="burning"] #stage { animation: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+  h1, h2 { font-weight: 400; margin: 0; outline: none; }
+  p { margin: 0; }
+  /* "RIP ②⓪②⑥ ———— THE LAST NIGHT" */
+  .rule-row { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 760px; font: 500 .78rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .rule-row i { flex: 1; height: 1.5px; background: currentColor; }
+  .kicker { font: 700 .82rem/1.3 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .private { font: .78rem/1.4 var(--mono); letter-spacing: .04em; margin-top: 16px; }
+
+  /* zigzag seam between fields */
+  .zig { height: 22px; background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='22'%3E%3Cpath d='M-2 15 Q3 5 6 6 Q9 7 12 15 Q15 5 18 6 Q21 7 26 15' fill='none' stroke='%23F3EE9E' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 50% / 24px 22px,
+      linear-gradient(var(--field) 50%, var(--peri) 50%); }
+  .cheers { display: none; background: var(--peri); color: #0A3A21; padding: 4px 0 26px; }
+  body[data-phase="intro"] .cheers, body[data-phase="ashes"] .cheers { display: block; }
+  body[data-phase="intro"] .stripes { display: block; }
+  .cheers .marquee { border: 0; }
+  .cheers .marquee .track { animation-duration: 60s; animation-direction: reverse; }
+  .cheers .marquee span { font: 500 clamp(.85rem, 2vw, 1.05rem)/1.2 var(--mono); letter-spacing: .08em; }
+  .cheers .rule-row { margin: 10px auto 0; padding: 0 var(--side); max-width: none; }
+
+  /* oval pill tags, thin outline, rotated */
+  .tag { position: absolute; z-index: 2; display: inline-block; padding: .55em 1.35em .5em; border: 1.5px solid var(--butter); border-radius: 50%; font: 600 clamp(.72rem, 1.9vw, 1.05rem)/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; transform: rotate(var(--r, -10deg)); background: var(--brick); color: var(--butter); }
+  .tag.pink { background: var(--pink); color: var(--brick); border-color: var(--pink); }
+  .tag.butter { background: var(--butter); color: var(--brick); }
+
+  /* intro: brick field, the year in butter yellow, two grainy glasses raised over it */
+  #intro { padding-top: clamp(16px, 3vh, 30px); padding-bottom: 40px; }
+  .hero { position: relative; width: 100%; max-width: 900px; margin: clamp(4px, 1.5vh, 14px) 0 10px; }
+  .toast { display: block; width: clamp(200px, 40vw, 340px); margin: 0 auto calc(-1 * clamp(52px, 11vw, 100px)); position: relative; z-index: 2; color: var(--peri); overflow: hidden; }
+  .year { font: 500 clamp(8.4rem, 46vw, 19rem)/.82 var(--display); color: var(--butter); letter-spacing: .01em; position: relative; z-index: 1; }
+  .hero .t1 { --r: -14deg; left: 2%; top: 34%; }
+  .hero .t2 { --r: 8deg; right: 2%; bottom: 6%; }
+  #intro .kicker { margin: 18px 0 8px; text-wrap: balance; }
+  .lede { display: flex; flex-direction: column; align-items: center; max-width: 34ch; font: italic 400 clamp(1.14rem, 3.6vw, 1.32rem)/1.45 var(--serif); text-wrap: balance; }
+  /* the first line is the way in */
+  .cta { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 18px 26px 20px 28px; margin: 22px 0 22px; background: none; border: 0; border-radius: 26px; cursor: pointer; color: var(--butter); font: 500 clamp(1.8rem, 7.6vw, 3rem)/1 var(--display); white-space: nowrap; transform: rotate(-1.5deg); transition: transform .15s ease; }
+  .cta::before, .cta::after { content: ""; position: absolute; z-index: -2; inset: 0; border-radius: 6px; transition: transform .15s ease; }
+  .cta::before { background: var(--tomato); transform: translate(-14px, -12px) rotate(-5deg); }
+  .cta::after { background: var(--ochre, #C9A43A); transform: translate(14px, -6px) rotate(4deg); }
+  .cta .face { position: absolute; inset: 0; z-index: -1; background: var(--forest); border-radius: 26px; }
+  .cta .arrow { width: clamp(28px, 5.4vw, 40px); flex: none; color: var(--butter); overflow: visible; transition: transform .15s ease; }
+  .cta:hover, .cta:focus-visible { transform: rotate(-1.5deg) translateY(-2px); }
+  .cta:hover::before { transform: translate(-17px, -14px) rotate(-6deg); }
+  .cta:hover::after { transform: translate(17px, -8px) rotate(5deg); }
+  .cta:hover .arrow, .cta:focus-visible .arrow { transform: translateX(4px); }
+  .cta:active { transform: rotate(-1.5deg) translateY(0); }
+  .cta:focus-visible { outline: 2.5px solid var(--butter); outline-offset: 8px; border-radius: 26px; }
+
+  /* the stripe field below the hero */
+  .stripes { display: none; position: relative; height: clamp(220px, 34vw, 330px); background: repeating-linear-gradient(var(--brick) 0 clamp(22px, 3.2vw, 38px), var(--peri) 0 clamp(44px, 6.4vw, 76px)); }
+  @media (max-width: 560px) {
+  }
+
+  /* page scatters: drawings from the library, placed by table, always under the text */
+  #write > :not(.scatter), #ashes > :not(.scatter) { position: relative; z-index: 1; }
+  .scatter { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; --s: 1; color: var(--fg); }
+  .stripes .scatter { color: var(--butter); }
+  .scatter > * { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)) scaleX(var(--f, 1)); }
+  .scatter .art { width: calc(var(--w) * var(--s)); overflow: visible; }
+  .scatter .word { font: 500 calc(var(--w) * var(--s))/1 var(--display); white-space: nowrap; }
+  .scatter .narrow { display: none; }
+  @media (max-width: 640px) {
+    .scatter .wide { display: none; }
+    .scatter .narrow { display: block; }
+  }
+
+  /* the drawings' hand: gouache shapes a little off-register under a dry crayon line */
+  .gouache { filter: var(--paint, url(#gouache)); }
+  .crayon { filter: var(--dry, url(#crayon)); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #intro, .stripes { --paint: url(#riso); --dry: none; }   /* on the brick landing the same drawings print as riso */
+  /* buttons: flat pills, thin outline, no shadow */
+  .btn {
+    font: 700 1rem/1 var(--sans);
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--brick); background: var(--butter);
+    border: 1.5px solid var(--butter); border-radius: 999px;
+    padding: 17px 34px 16px; cursor: pointer;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn:hover { transform: rotate(-2deg) scale(1.03); }
+  .btn:active { transform: scale(.97); }
+  body[data-phase="write"] .btn { background: var(--brick); color: var(--butter); border-color: var(--brick); }
+  .btn.ghost { background: transparent; color: var(--butter); }
+  .link { background: none; border: 0; color: inherit; font: 500 .82rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; cursor: pointer; padding: 10px; }
+  :focus-visible { outline: 2.5px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+  .btn:focus-visible { border-radius: 999px; outline-color: var(--fg); }
+
+  /* write: text on top, paper choice, then the live preview */
+  #write h2 { font: 500 clamp(4.6rem, 22vw, 8rem)/.9 var(--display); color: var(--fg); margin: 22px 0 22px; }
+  form { width: 100%; max-width: 560px; text-align: left; }
+  .field { margin-bottom: 22px; }
+  textarea {
+    display: block; width: 100%; min-height: 120px; resize: vertical;
+    font: italic 400 1.18rem/1.55 var(--serif); color: var(--ink);
+    background: var(--cream); border: 1.5px solid var(--forest); border-radius: 14px;
+    padding: 16px 18px;
+  }
+  textarea::placeholder { color: #6f6258; }
+  textarea:focus { outline: 2.5px solid var(--brick); outline-offset: 3px; }
+  .count { text-align: right; font: .76rem var(--mono); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  #preview { display: block; width: 100% !important; height: auto !important; max-width: 420px; margin: 6px auto 8px; }
+  .form-end { text-align: center; margin-top: 8px; }
+  .msg { min-height: 1.6em; font: .9rem/1.4 var(--mono); margin: 4px 0 14px; text-align: center; }
+
+  /* pickers: native radios styled as tickets / pills */
+  .choices { border: 0; margin: 0 auto 18px; padding: 0; width: 100%; max-width: 460px; min-width: 0; }
+  .choices legend { width: 100%; padding: 0; margin-bottom: 12px; text-align: center; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .chip { position: relative; display: block; }
+  .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+  .chip span { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font: 500 .72rem/1.1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .mini { display: block; width: 100%; max-width: 104px; aspect-ratio: 4 / 3; border-radius: 6px; position: relative; transition: transform .2s ease;
+    -webkit-mask: radial-gradient(circle at 0 55%, #0000 6px, #000 6.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 55%, #0000 6px, #000 6.5px) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle at 0 55%, #0000 6px, #000 6.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 55%, #0000 6px, #000 6.5px) right / 51% 100% no-repeat; }
+  .mini svg { position: absolute; }
+  .mini.menu { background: var(--cream); color: var(--brick); }
+  .mini.line { background: #F2C4D8; color: var(--brick); }
+  .mini.collage { background: var(--butter); color: var(--forest); }
+  .label { padding: .45em .9em .4em; border: 1.5px solid transparent; border-radius: 50%; }
+  .chip input:checked + span .mini { transform: rotate(-4deg) translateY(-3px); }
+  .chip input:checked + span .label { border-color: currentColor; background: var(--brick); color: var(--butter); transform: rotate(-4deg); }
+  .chip input:focus-visible + span .mini { outline: 2.5px solid currentColor; outline-offset: 3px; }
+
+  /* paper + burning: the eulogy is the top ticket of a little stack */
+  #stage { padding-bottom: 190px; }
+  #stage .choices legend { margin-bottom: 10px; }
+  #burns .chip span { flex-direction: row; justify-content: center; gap: 6px; padding: 9px 4px 8px; border: 1.5px solid var(--butter); border-radius: 50%; font-size: .74rem; transition: background-color .15s, transform .15s; }
+  #burns .chip svg { width: 18px; height: 18px; flex: none; }
+  #burns .chip input:checked + span { background: var(--butter); color: var(--brick); transform: rotate(-3deg); }
+  #burns .chip input:focus-visible + span { outline: 2.5px solid var(--butter); outline-offset: 3px; }
+  .cue { margin: 4px 0 26px; max-width: 30ch; }
+  .prompt { font: italic 400 clamp(1.9rem, 7.4vw, 2.6rem)/1.05 var(--serif); color: var(--butter); text-wrap: balance; }
+  .how { margin-top: 10px; font: 400 .8rem/1.4 var(--mono); letter-spacing: .04em; }
+  .stack { position: relative; isolation: isolate; transition: opacity .7s ease; }
+  .stack::before, .stack::after { content: ""; position: absolute; z-index: -1; border-radius: 10px; height: 62%; }
+  .stack::before { left: 7%; right: 3%; top: -16px; background: var(--ochre); transform: rotate(2.5deg); }
+  .stack::after { left: 2%; right: 9%; top: -9px; background: var(--sage); transform: rotate(-2deg); }
+  .stack.gone { opacity: 0; }
+  #paper { display: block; max-width: 100%; cursor: pointer; touch-action: manipulation; }
+  body[data-phase="burning"] #paper { cursor: default; }
+  body[data-phase="burning"] .paper-ui { visibility: hidden; }
+  #paper.fading { transition: opacity 1.8s ease; opacity: 0; }
+
+  /* the draggable tool: one element, three looks */
+  .tool {
+    --tilt: -28deg;
+    position: fixed; right: max(20px, calc(50% - 340px)); bottom: 22px; z-index: 6;
+    width: 56px; height: 150px; padding: 0; border: 0; background: none;
+    cursor: grab; touch-action: none;
+    transform: rotate(var(--tilt));
+    transition: opacity .4s ease;
+    animation: nudge 2.6s ease-in-out 1.2s infinite;
+  }
+  .tool.dragging { cursor: grabbing; animation: none; transition: none; }
+  .tool.flying { animation: none; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+  .tool.lit { animation: none; }
+  .tool.spent { opacity: 0; pointer-events: none; }
+  body[data-phase="intro"] .tool, body[data-phase="write"] .tool, body[data-phase="ashes"] .tool { display: none; }
+  @keyframes nudge { 0%, 80%, 100% { rotate: 0deg; } 86% { rotate: -6deg; } 92% { rotate: 5deg; } }
+  .tool span { position: absolute; }
+  /* what you see is a drawing from the library; the spans only keep the geometry the engine reads (.tip, .sparkle) */
+  .tool .look { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transform-origin: 50% 72%; }
+  .tool svg { display: block; }
+  .fuse { display: none; }
+  .flame { left: 14px; top: -34px; width: 28px; height: 46px; opacity: 0; transform-origin: 50% 90%; transition: opacity .2s; }
+  .flame svg, .sparkle svg { width: 100%; height: 100%; overflow: visible; }
+  .flame .sp, .tool[data-tool="sparkler"] .flame .fl { display: none; }
+  .tool[data-tool="sparkler"] .flame .sp { display: block; }
+  /* hand-drawn animation: a few held frames instead of a smooth tween */
+  .tool.dragging .flame { opacity: 1; animation: dance .42s steps(3) infinite; }
+  @keyframes dance { 0% { transform: scale(1, 1) rotate(-4deg); } 33% { transform: scale(.9, 1.1) rotate(3deg); } 66% { transform: scale(1.06, .94) rotate(-1deg); } 100% { transform: scale(1, 1) rotate(-4deg); } }
+  @keyframes spin { to { transform: rotate(360deg) scale(1.1); } }
+
+  .tool[data-tool="match"] .tip { left: 20px; top: 8px; width: 16px; height: 24px; }
+  .tool[data-tool="match"] .flame { left: -6px; }
+
+  .tool[data-tool="sparkler"] { --tilt: -24deg; }
+  .tool[data-tool="sparkler"] .tip { left: 22px; top: 12px; width: 12px; height: 12px; }
+  .tool[data-tool="sparkler"] .flame { left: -18px; top: -18px; width: 48px; height: 48px; transform-origin: 50% 50%; }
+  .tool[data-tool="sparkler"].dragging .flame { animation: spin .48s steps(4) infinite; }
+
+  .tool[data-tool="bomb"] { --tilt: -8deg; width: 84px; height: 112px; }
+  .tool[data-tool="bomb"] .tip { left: 40px; bottom: 30px; width: 4px; height: 4px; }
+  .tool[data-tool="bomb"] .flame { display: none; }
+  .tool[data-tool="bomb"] .fuse { display: block; left: 34px; bottom: 60px; width: 16px; height: 36px; transform: rotate(16deg); transform-origin: 50% 100%; }
+  .fuse .cord { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .fuse .sparkle { left: -5px; top: -12px; width: 26px; height: 26px; opacity: 0; }
+  .tool.dragging .fuse .sparkle, .tool.lit .fuse .sparkle { opacity: 1; animation: spin .36s steps(3) infinite; }
+  .tool.lit .fuse { animation: fuse var(--fuse, 1.5s) linear forwards; }
+  .tool.lit .look { animation: throb .3s steps(2) infinite alternate; }
+  .tool[data-tool="bomb"].spent { transition: none; }
+  @keyframes fuse { to { height: 3px; } }
+  @keyframes throb { to { transform: scale(1.07) rotate(2deg); } }
+
+  /* ashes */
+  #ashes { padding-top: clamp(30px, 7vh, 70px); }
+  .bye { font: 700 .9rem/1.3 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--pink); opacity: 0; }
+  .farewell { position: relative; margin: 8px 0 30px; }
+  .hello { display: flex; flex-direction: column; align-items: center; font: 500 clamp(5.4rem, 30vw, 13rem)/.84 var(--display); text-transform: uppercase; color: var(--butter); opacity: 0; }
+  .farewell .art { position: absolute; color: var(--butter); }
+  .farewell .ram { width: clamp(96px, 20vw, 190px); left: 76%; bottom: -4%; }
+  .farewell .star { width: clamp(22px, 5vw, 38px); right: -4%; top: -6%; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; opacity: 0; }
+  .gone { margin-top: 22px; font: .8rem/1.4 var(--mono); letter-spacing: .04em; color: var(--sage); opacity: 0; }
+  #ashes .msg { color: var(--butter); }
+  body[data-phase="ashes"] .bye { animation: fade 1.4s ease .5s forwards; }
+  body[data-phase="ashes"] .hello { animation: fade 1.6s ease 2.4s forwards; }
+  body[data-phase="ashes"] .actions,
+  body[data-phase="ashes"] .gone { animation: fade 1s ease 4s forwards; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* drawings: grainy risograph fills under thin line work */
+  .art { overflow: hidden; }
+  .riso { filter: url(#riso); }
+  .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* after every font shorthand, which would reset the axes */
+  .lede, .prompt, textarea { font-variation-settings: "SOFT" 100, "WONK" 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .marquee .track { animation: none !important; }
+    .cta:hover, .cta:focus-visible, .cta:active { transform: rotate(-1.5deg); }
+    .cta:hover .arrow, .cta:focus-visible .arrow { transform: none; }
+    body[data-phase="ashes"] .bye,
+    body[data-phase="ashes"] .hello,
+    body[data-phase="ashes"] .actions,
+    body[data-phase="ashes"] .gone { animation: none; opacity: 1; }
+    #paper.fading { transition: opacity 1.8s ease !important; }
+  }
+</style>
+</head>
+<body data-phase="intro">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- drawings: groups classed riso (grainy fill), solid (flat fill) or line (thin stroke; currentColor takes the
+     surrounding text colour). The paper canvas reads these same symbols, so the art lives in one place. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="riso" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 4.3" result="dots"/>
+      <feComposite in="SourceGraphic" in2="dots" operator="in"/>
+    </filter>
+    <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="6" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.5" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+    <filter id="gouache" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="5" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="3" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.2 0 0 0 1.55" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+  </defs>
+  <symbol id="a-coupe" viewBox="0 0 100 110">
+    <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M18 34 C40 40 62 40 84 33 C80 54 64 60 50 60 C36 60 22 54 18 34Z"/></g>
+    <g class="crayon" stroke="#3A6BC9" stroke-width="3">
+      <path d="M14 32 C30 38 70 39 88 31"/><path d="M14 32 C20 25 80 24 88 31"/><path d="M15 33 C19 56 38 62 50 62 C64 62 83 55 87 32"/>
+      <path d="M50 62 C52 75 49 86 51 97"/><path d="M31 101 C40 96 61 95 70 100 C61 104 40 105 31 101"/>
+      <path d="M41 18 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M56 10 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M60 21 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/>
+    </g>
+  </symbol>
+  <symbol id="a-phat" viewBox="0 0 80 100">
+    <g class="gouache" fill="#F2A0C4" transform="translate(4 2)"><path d="M14 92 L40 14 L68 88 C50 97 30 98 14 92Z"/></g>
+    <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M40 1 C46 1 50 5 50 10 C50 16 46 20 40 20 C34 20 30 16 30 10 C30 5 34 1 40 1Z"/></g>
+    <g class="gouache" fill="#2D6A3E"><path d="M27 80 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M47 78 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M39 56 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2.2"><path d="M12 93 L40 13 L70 89 C50 99 30 100 12 93Z"/><path d="M22 66 C36 70 50 68 60 62"/><path d="M30 42 C38 45 46 44 52 40"/></g>
+  </symbol>
+  <symbol id="a-arrow" viewBox="0 0 60 30">
+    <g class="crayon" stroke="currentColor" stroke-width="3.2"><path d="M4 18 C18 12 34 20 50 14"/><path d="M40 5 C46 9 50 12 53 14 C48 17 44 21 41 25"/></g>
+  </symbol>
+  <symbol id="a-toast" viewBox="0 0 240 200">
+    <g transform="translate(80 178) rotate(15)">
+      <g class="riso" fill="#E19BC2">
+        <path d="M-35 -93 C-31 -66 -14 -60 0 -60 C14 -60 31 -66 35 -93 C20 -99 -20 -99 -35 -93Z"/>
+        <path d="M-3.5 -62 L3.5 -62 L2.6 -6 L-2.6 -6Z"/>
+        <path d="M-23 0 C-21 -9 21 -9 23 0 C11 4 -11 4 -23 0Z"/>
+      </g>
+      <g class="solid" fill="#EE4F3A"><path d="M-30 -85 C-25 -69 -11 -66 0 -66 C11 -66 25 -69 30 -85 C14 -80 -14 -80 -30 -85Z"/></g>
+      <g class="line" stroke="currentColor" stroke-width="2.2" transform="translate(0 -16)">
+        <path d="M-22 70 C-24 34 -22 8 -18 -14 C-16 -30 -4 -40 6 -36 C12 -33 12 -26 6 -24 C14 -22 14 -14 6 -12 C13 -10 12 -3 4 -2 C10 0 8 7 2 8 C6 22 8 44 10 70"/>
+        <path d="M-16 -10 C-12 -24 -6 -34 -2 -44 C0 -48 3 -46 2 -42"/>
+      </g>
+    </g>
+    <g transform="translate(160 178) rotate(-15)">
+      <g class="riso" fill="#E19BC2">
+        <path d="M-35 -93 C-31 -66 -14 -60 0 -60 C14 -60 31 -66 35 -93 C20 -99 -20 -99 -35 -93Z"/>
+        <path d="M-3.5 -62 L3.5 -62 L2.6 -6 L-2.6 -6Z"/>
+        <path d="M-23 0 C-21 -9 21 -9 23 0 C11 4 -11 4 -23 0Z"/>
+      </g>
+      <g class="solid" fill="#EE4F3A"><path d="M-30 -85 C-25 -73 -11 -69 0 -69 C11 -69 25 -73 30 -85 C14 -82 -14 -82 -30 -85Z"/></g>
+      <g class="line" stroke="currentColor" stroke-width="2.2" transform="translate(0 -16) scale(-1 1)">
+        <path d="M-22 70 C-24 34 -22 8 -18 -14 C-16 -30 -4 -40 6 -36 C12 -33 12 -26 6 -24 C14 -22 14 -14 6 -12 C13 -10 12 -3 4 -2 C10 0 8 7 2 8 C6 22 8 44 10 70"/>
+        <path d="M-16 -10 C-12 -24 -6 -34 -2 -44 C0 -48 3 -46 2 -42"/>
+      </g>
+    </g>
+    <g class="solid" fill="#F3EE9E"><path d="M120 6 C121 16 124 19 134 20 C124 21 121 24 120 34 C119 24 116 21 106 20 C116 19 119 16 120 6Z"/></g>
+    <g class="line" stroke="#F3EE9E" stroke-width="2.6"><path d="M96 30 L88 20"/><path d="M144 30 L152 20"/><path d="M92 44 L80 42"/><path d="M148 44 L160 42"/></g>
+  </symbol>
+  <symbol id="a-star" viewBox="0 0 40 40">
+    <g class="solid" fill="#F3EE9E"><path d="M20 1 C21 14 26 19 39 20 C26 21 21 26 20 39 C19 26 14 21 1 20 C14 19 19 14 20 1Z"/></g>
+  </symbol>
+  <!-- motif library. Groups are gouache (paint, a little off-register), crayon (dry line; currentColor takes the
+       surrounding text colour), riso or solid. Page scatters and the paper canvas both read these symbols.
+       The horse and the ram are built from parts so each pose is a short list of <use>s. -->
+  <defs>
+    <g id="p-horse-body">
+      <g class="gouache" fill="#E0793A" transform="translate(4 3)"><path d="M60 84 C64 96 80 102 96 102 C120 104 150 104 160 96 C166 84 162 68 148 64 C126 58 104 58 88 62 C74 64 62 72 60 84Z"/></g>
+      <g class="gouache" fill="#F2A0C4" transform="translate(2 1)"><path d="M98 60 C110 58 122 58 130 62 L128 86 C116 88 106 88 98 86Z"/></g>
+      <g class="crayon" stroke="#7B3B5C" stroke-width="4"><path d="M160 70 C176 72 184 88 182 110"/><path d="M162 75 C172 81 176 92 172 104"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2.4"><path d="M90 62 C110 57 132 58 148 64 C162 68 166 84 160 96"/><path d="M61 86 C66 98 82 102 96 102 C116 104 140 104 156 98"/></g>
+    </g>
+    <g id="p-horse-head">
+      <g class="gouache" fill="#E0793A" transform="translate(4 3)"><path d="M90 62 C80 46 68 30 54 22 C50 18 46 18 44 22 C34 30 24 40 19 48 C17 53 20 57 25 57 C32 57 38 56 44 58 C50 66 56 74 60 84 C66 76 78 66 90 62Z"/></g>
+      <g class="crayon" stroke="#7B3B5C" stroke-width="4"><path d="M86 58 C80 48 72 38 60 28"/><path d="M80 58 C76 52 71 47 66 41"/><path d="M47 22 C45 28 41 30 38 33"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2.4"><path d="M90 62 C80 46 68 30 54 22 C50 18 46 18 44 22 L40 15 L40 26 C32 32 24 40 19 48 C17 53 20 57 25 57 C32 57 38 56 44 58 C50 66 56 76 61 86"/><path d="M33 37 L34.5 38" stroke-width="4"/><path d="M22 50 C23 51.5 24.5 51.5 25.5 50"/></g>
+    </g>
+    <g id="p-horse-headback">
+      <g class="gouache" fill="#E0793A" transform="translate(4 3)"><path d="M60 86 C56 70 60 52 66 40 C70 32 76 28 82 28 L84 20 L88 29 C96 32 104 38 110 46 C112 50 109 54 104 53 C98 52 92 51 86 52 C82 56 84 60 90 62 C78 66 66 74 60 86Z"/></g>
+      <g class="crayon" stroke="#7B3B5C" stroke-width="4"><path d="M66 44 C63 54 62 64 62 74"/><path d="M71 38 C69 46 68 52 68 58"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2.4"><path d="M90 62 C84 60 82 56 86 52 C92 51 98 52 104 53 C109 54 112 50 110 46 C104 38 96 32 88 29 L84 20 L82 28 C76 28 70 32 66 40 C60 52 56 70 61 86"/><path d="M93 37 L94.5 38" stroke-width="4"/></g>
+    </g>
+    <g id="p-horse-trot" class="crayon" stroke="currentColor" stroke-width="2.4"><path d="M68 98 C72 110 66 118 58 121 C53 123 51 127 54 131"/><path d="M82 101 C82 114 81 126 79 139 L72 140"/><path d="M138 102 C142 114 146 124 144 139 L137 140"/><path d="M154 96 C162 106 168 114 172 122 C174 127 170 130 165 128"/></g>
+    <g id="p-horse-gallop" class="crayon" stroke="currentColor" stroke-width="2.4"><path d="M66 96 C58 104 48 110 36 114 L32 119"/><path d="M78 100 C72 110 62 118 52 124 L48 129"/><path d="M140 102 C152 110 166 116 180 118 L184 123"/><path d="M154 96 C166 104 178 108 192 108 L195 113"/></g>
+    <g id="p-horse-speed" class="crayon" stroke="#F08A24" stroke-width="3"><path d="M184 48 L197 46"/><path d="M186 60 L198 60"/><path d="M182 72 L193 74"/></g>
+    <g id="p-horse-ribbon" class="crayon" stroke="#3A6BC9" stroke-width="2.6"><path d="M176 96 C168 88 165 101 176 96 C187 91 187 104 176 96"/><path d="M176 96 L171 107"/><path d="M176 96 L182 107"/></g>
+    <g id="p-hoofprints" class="crayon" stroke="currentColor" stroke-width="2.2"><path d="M150 146 C152 143 156 143 158 146"/><path d="M168 141 C170 138 174 138 176 141"/><path d="M186 146 C188 143 192 143 194 146"/></g>
+
+    <g id="p-ram-body">
+      <g class="gouache" fill="#A9C9E4" transform="translate(4 3)"><path d="M60 70 C56 56 72 46 84 52 C88 40 106 38 112 50 C120 40 140 44 140 56 C154 54 162 70 154 80 C164 90 154 106 140 102 C136 114 116 116 110 106 C100 116 80 114 78 102 C64 106 54 92 62 84 C52 80 52 70 60 70Z"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2.2"><path d="M60 70 C56 56 72 46 84 52 C88 40 106 38 112 50 C120 40 140 44 140 56 C154 54 162 70 154 80 C164 90 154 106 140 102 C136 114 116 116 110 106 C100 116 80 114 78 102 C64 106 54 92 62 84"/><path d="M96 70 C100 66 106 70 102 74"/><path d="M120 84 C124 80 130 84 126 88"/><path d="M100 94 C104 90 110 94 106 98"/><path d="M128 60 C132 56 138 60 134 64"/><path d="M156 78 C166 74 171 82 162 86"/></g>
+    </g>
+    <g id="p-ram-head">
+      <g class="gouache" fill="#7B3B5C" transform="translate(2 2)"><path d="M64 64 C54 58 40 58 32 66 C24 74 22 86 28 93 C34 98 44 96 50 90 C58 84 64 76 64 64Z"/></g>
+      <g class="crayon" stroke="#D9A23A" stroke-width="6"><path d="M58 56 C68 46 80 54 77 66 C74 76 62 76 60 68 C58 62 64 59 68 62"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2.2"><path d="M64 64 C54 58 40 58 32 66 C24 74 22 86 28 93 C34 98 44 96 50 90 C58 84 64 76 64 64Z"/><path d="M46 66 C40 60 32 60 27 64 C33 67 40 68 46 68"/><path d="M40 74 L41.5 75" stroke-width="4"/><path d="M28 88 C31 90 34 90 36 88"/><path d="M58 56 C68 46 80 54 77 66 C74 76 62 76 60 68 C58 62 64 59 68 62" stroke-width="1.5"/></g>
+    </g>
+    <g id="p-ram-legs" class="crayon" stroke="currentColor" stroke-width="2.2"><path d="M80 106 L78 136 L72 137"/><path d="M94 110 L94 138 L88 139"/><path d="M126 108 L128 136 L122 137"/><path d="M140 102 L145 132 L139 133"/></g>
+    <g id="p-ram-hop" class="crayon" stroke="currentColor" stroke-width="2.2"><path d="M80 106 C84 116 78 122 72 126"/><path d="M94 110 C98 120 92 126 86 130"/><path d="M126 108 C132 116 138 120 146 122"/><path d="M140 102 C148 108 154 112 162 114"/></g>
+    <g id="p-ram-star" class="gouache" fill="#F2B33D"><path d="M30 30 C31 38 34 41 42 42 C34 43 31 46 30 54 C29 46 26 43 18 42 C26 41 29 38 30 30Z"/></g>
+    <g id="p-ram-hat">
+      <g class="gouache" fill="#F2A0C4" transform="translate(2 1)"><path d="M30 62 L40 32 L53 59 C45 64 37 64 30 62Z"/></g>
+      <g class="gouache" fill="#F2B33D"><path d="M36 31 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M30 62 L40 32 L53 59"/><path d="M34 52 C40 53 45 52 49 50"/></g>
+    </g>
+    <g id="p-ram-scarf" class="crayon" stroke="#E5482F" stroke-width="4.5"><path d="M56 86 C62 94 70 96 78 92"/><path d="M64 94 L58 108"/><path d="M67 95 L68 110"/></g>
+    <g id="p-ranunculus">
+      <g class="gouache" fill="#F2A0C4" transform="translate(2 2)"><path d="M0 -28 C17 -30 30 -18 30 -1 C30 17 17 28 0 28 C-17 28 -30 16 -29 -1 C-28 -18 -16 -27 0 -28Z"/></g>
+      <g class="gouache" fill="#E5739F"><path d="M0 -18 C11 -19 19 -10 19 0 C19 11 11 18 0 18 C-11 18 -18 10 -18 0 C-18 -10 -10 -17 0 -18Z"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M0 -8 C6 -9 9 -4 7 1 C5 6 -2 6 -4 2 C-6 -2 -3 -5 1 -4"/><path d="M-16 -14 C-9 -22 9 -23 17 -14"/><path d="M-18 10 C-11 20 10 21 18 11"/><path d="M-26 -4 C-25 6 -22 13 -16 18"/></g>
+    </g>
+    <g id="p-daffodil">
+      <g class="gouache" fill="#F7D84A" transform="translate(1.5 1.5)"><path transform="rotate(0)" d="M0 -4 C-6 -8 -6.5 -20 0 -23 C6.5 -20 6 -8 0 -4Z"/><path transform="rotate(67)" d="M0 -4 C-6 -8 -6.5 -20 0 -23 C6.5 -20 6 -8 0 -4Z"/><path transform="rotate(120)" d="M0 -4 C-6 -8 -6.5 -20 0 -23 C6.5 -20 6 -8 0 -4Z"/><path transform="rotate(187)" d="M0 -4 C-6 -8 -6.5 -20 0 -23 C6.5 -20 6 -8 0 -4Z"/><path transform="rotate(240)" d="M0 -4 C-6 -8 -6.5 -20 0 -23 C6.5 -20 6 -8 0 -4Z"/><path transform="rotate(307)" d="M0 -4 C-6 -8 -6.5 -20 0 -23 C6.5 -20 6 -8 0 -4Z"/></g>
+      <g class="gouache" fill="#F08A24"><path d="M-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="1.8"><path d="M-7 -2 C-5 -8 5 -8 7 -2 C8 4 3 8 -1 7 C-5 7 -8 3 -6 -1"/><path d="M0 -12 L0 -19"/><path d="M11 6 L16 9"/><path d="M-11 6 L-16 9"/></g>
+    </g>
+    <g id="p-forgetmenot">
+      <g class="gouache" fill="#6E9BD8"><path d="M-3.7 -4.4 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0"/><path d="M0.48 -1.36 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0"/><path d="M-1.11 3.56 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0"/><path d="M-6.29 3.56 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0"/><path d="M-7.88 -1.36 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0"/></g>
+      <g class="gouache" fill="#F7D84A"><path d="M-2.2 0 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0"/></g>
+    </g>
+    <g id="p-tulip">
+      <g class="gouache"><path d="M-9 0 C-10 -10 -8 -16 -4 -14 L0 -20 L4 -14 C8 -16 10 -10 9 0 C6 6 -6 6 -9 0Z"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="1.6"><path d="M-9 0 C-10 -10 -8 -16 -4 -14 L0 -20 L4 -14 C8 -16 10 -10 9 0 C6 6 -6 6 -9 0Z"/></g>
+    </g>
+  </defs>
+  <symbol id="a-horse" viewBox="0 0 200 150"><use href="#p-horse-body"/><use href="#p-horse-head"/><use href="#p-horse-trot"/><use href="#p-horse-speed"/></symbol>
+  <symbol id="a-horse-gallop" viewBox="0 0 200 150"><use href="#p-horse-body"/><use href="#p-horse-head"/><use href="#p-horse-gallop"/><use href="#p-horse-speed"/><use href="#p-horse-ribbon"/></symbol>
+  <symbol id="a-horse-back" viewBox="0 0 200 150"><use href="#p-horse-body"/><use href="#p-horse-headback"/><use href="#p-horse-trot"/><use href="#p-hoofprints"/></symbol>
+  <symbol id="a-ram" viewBox="0 0 190 150"><use href="#p-ram-body"/><use href="#p-ram-legs"/><use href="#p-ram-head"/><use href="#p-ram-star"/></symbol>
+  <symbol id="a-ram-up" viewBox="0 0 190 150"><use href="#p-ram-body"/><use href="#p-ram-legs"/><use href="#p-ram-head" transform="rotate(-16 62 74) translate(2 -8)"/><use href="#p-ram-scarf"/></symbol>
+  <symbol id="a-ram-hop" viewBox="0 0 190 150"><g transform="rotate(-8 100 80) translate(0 -10)"><use href="#p-ram-body"/><use href="#p-ram-hop"/><use href="#p-ram-head"/></g><use href="#p-ram-star"/></symbol>
+  <symbol id="a-ram-party" viewBox="0 0 190 150"><use href="#p-ram-body"/><use href="#p-ram-legs"/><use href="#p-ram-head"/><use href="#p-ram-hat"/><use href="#p-ram-scarf"/></symbol>
+  <symbol id="a-bubbly" viewBox="0 0 60 140">
+    <g class="gouache" fill="#2D6A3E" transform="translate(3 2)"><path d="M24 34 L36 34 C37 46 46 52 46 66 L46 130 C38 135 22 135 14 130 L14 66 C14 52 23 46 24 34Z"/></g>
+    <g class="gouache" fill="#F2B33D"><path d="M22 6 L38 6 L38 38 C33 41 27 41 22 38Z"/></g>
+    <g class="gouache" fill="#F2A0C4" transform="translate(2 0)"><path d="M14 80 C25 76 35 76 46 80 L46 108 C35 112 25 112 14 108Z"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M25 4 L25 34 C24 46 15 52 15 66 L15 128 C23 133 37 133 45 128 L45 66 C45 52 36 46 35 34 L35 4"/><path d="M20 92 C24 88 28 96 32 90 C34 87 38 90 40 92"/></g>
+    <g class="crayon" stroke="#E5482F" stroke-width="1.8"><path d="M24 14 L36 18"/><path d="M24 22 L36 26"/></g>
+  </symbol>
+  <symbol id="a-cheers" viewBox="0 0 170 120">
+    <g transform="translate(4 12) rotate(-14 50 60)">
+      <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M18 34 C40 40 62 40 84 33 C80 54 64 60 50 60 C36 60 22 54 18 34Z"/></g>
+      <g class="crayon" stroke="#E5482F" stroke-width="3"><path d="M14 32 C30 38 70 39 88 31"/><path d="M14 32 C20 25 80 24 88 31"/><path d="M15 33 C19 56 38 62 50 62 C64 62 83 55 87 32"/><path d="M50 62 C52 75 49 86 51 97"/><path d="M31 101 C40 96 61 95 70 100 C61 104 40 105 31 101"/></g>
+    </g>
+    <g transform="translate(66 12) rotate(14 50 60)">
+      <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M18 34 C40 40 62 40 84 33 C80 54 64 60 50 60 C36 60 22 54 18 34Z"/></g>
+      <g class="crayon" stroke="#E5482F" stroke-width="3"><path d="M14 32 C30 38 70 39 88 31"/><path d="M14 32 C20 25 80 24 88 31"/><path d="M15 33 C19 56 38 62 50 62 C64 62 83 55 87 32"/><path d="M50 62 C52 75 49 86 51 97"/><path d="M31 101 C40 96 61 95 70 100 C61 104 40 105 31 101"/></g>
+    </g>
+    <g class="crayon" stroke="#3A6BC9" stroke-width="2.6"><path d="M85 22 L85 8"/><path d="M73 26 L65 16"/><path d="M97 26 L105 16"/></g>
+  </symbol>
+  <symbol id="a-candlestick" viewBox="0 0 50 140">
+    <g class="gouache" fill="#A9C9E4" transform="translate(2 2)"><path d="M18 40 L32 40 L32 100 L18 100Z"/></g>
+    <g class="gouache" fill="#F08A24" transform="translate(2 1)"><path d="M25 8 C32 17 32 26 25 34 C18 26 18 17 25 8Z"/></g>
+    <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M10 100 C20 96 30 96 40 100 L36 106 L28 108 L30 124 C40 126 44 130 42 134 L8 134 C6 130 10 126 20 124 L22 108 L14 106Z"/></g>
+    <g class="crayon" stroke="#E5482F" stroke-width="2.6"><path d="M17 56 L33 50"/><path d="M17 72 L33 66"/><path d="M17 88 L33 82"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M17 41 L17 100 L33 100 L33 41 C28 38 22 38 17 41Z"/><path d="M25 39 L25 33"/><path d="M10 100 C20 96 30 96 40 100 L36 106 L28 108 L30 124 C40 126 44 130 42 134 L8 134 C6 130 10 126 20 124 L22 108 L14 106Z"/></g>
+  </symbol>
+  <symbol id="a-cakeslice" viewBox="0 0 110 90">
+    <g class="gouache" fill="#F2A0C4" transform="translate(3 2)"><path d="M10 46 L92 30 L96 70 L14 82Z"/></g>
+    <g class="gouache" fill="#FBF3E4"><path d="M10 46 L60 22 L92 30Z"/></g>
+    <g class="gouache" fill="#F2B33D"><path d="M12 58 L94 44 L95 51 L13 65Z"/></g>
+    <g class="gouache" fill="#D3262B"><path d="M56 18 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/><path d="M71 15 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/><path d="M30 74 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0"/><path d="M52 70 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0"/><path d="M76 66 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M10 46 L92 30 L96 70 L14 82Z"/><path d="M10 46 L60 22 L92 30"/><path d="M63 12 C66 5 72 2 78 4"/><path d="M77 10 L78 4"/></g>
+    <g class="crayon" stroke="#3A6BC9" stroke-width="2.2"><path d="M4 84 C30 92 84 90 106 76"/></g>
+  </symbol>
+  <symbol id="a-clementines" viewBox="0 0 120 90">
+    <g class="gouache" fill="#F08A24"><path d="M20 34 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0"/><path d="M41 28 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0"/><path d="M64 34 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0"/><path d="M33 44 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0"/><path d="M55 44 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0"/></g>
+    <g class="gouache" fill="#2D6A3E"><path d="M58 14 C64 5 75 5 80 9 C74 16 65 16 58 14Z"/></g>
+    <g class="gouache" fill="#A9C9E4" transform="translate(3 2)"><path d="M8 46 C14 76 40 86 60 86 C82 86 106 76 112 46Z"/></g>
+    <g class="gouache" fill="#D3262B"><path d="M33 61 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M37 66 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M58 68 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M62 63 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M82 60 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M86 65 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M8 46 C14 76 40 86 60 86 C82 86 106 76 112 46"/><path d="M6 46 C40 42 80 42 114 46"/></g>
+  </symbol>
+  <symbol id="a-ranunculus" viewBox="0 0 90 104">
+    <g class="crayon" stroke="#2D6A3E" stroke-width="2.6"><path d="M46 70 C46 80 45 90 43 102"/></g>
+    <g class="gouache" fill="#2D6A3E"><g transform="translate(45 86)"><path d="M0 0 C-11 -6 -21 -4 -27 2 C-17 8 -7 6 0 0Z"/></g><g transform="translate(46 80) scale(-1 1) rotate(-12)"><path d="M0 0 C-11 -6 -21 -4 -27 2 C-17 8 -7 6 0 0Z"/></g></g>
+    <use href="#p-ranunculus" transform="translate(45 42) rotate(-8)"/>
+  </symbol>
+  <symbol id="a-daffodils" viewBox="0 0 100 124">
+    <g class="gouache" fill="#7FA35A"><path d="M44 122 C36 96 30 80 22 66 C34 78 44 96 48 122Z"/><path d="M58 122 C66 98 74 84 84 74 C74 90 64 104 62 122Z"/></g>
+    <g class="crayon" stroke="#2D6A3E" stroke-width="2.4"><path d="M50 122 C48 96 40 70 34 50"/><path d="M52 122 C54 94 62 64 68 40"/></g>
+    <use href="#p-daffodil" transform="translate(34 44) rotate(-14)"/>
+    <use href="#p-daffodil" transform="translate(68 32) rotate(18) scale(.86)"/>
+  </symbol>
+  <symbol id="a-forgetmenots" viewBox="0 0 90 70">
+    <g class="crayon" stroke="#2D6A3E" stroke-width="1.8"><path d="M44 68 C40 52 28 40 18 30"/><path d="M45 68 C46 50 46 36 48 22"/><path d="M46 68 C54 54 66 44 76 38"/></g>
+    <use href="#p-forgetmenot" transform="translate(18 28)"/><use href="#p-forgetmenot" transform="translate(30 18) scale(.8)"/>
+    <use href="#p-forgetmenot" transform="translate(48 20)"/><use href="#p-forgetmenot" transform="translate(62 30) scale(.85)"/>
+    <use href="#p-forgetmenot" transform="translate(77 38)"/><use href="#p-forgetmenot" transform="translate(38 36) scale(.7)"/>
+  </symbol>
+  <symbol id="a-bouquet" viewBox="0 0 130 164">
+    <g class="crayon" stroke="#2D6A3E" stroke-width="2.2"><path d="M64 120 C58 96 46 74 34 56"/><path d="M65 120 C66 96 66 72 66 48"/><path d="M66 120 C74 96 86 72 98 44"/><path d="M64 120 C60 90 56 60 52 30"/></g>
+    <g class="gouache" fill="#7FA35A"><path d="M60 98 C46 92 34 94 26 102 C38 108 50 106 60 98Z"/><path d="M70 96 C84 88 98 90 106 98 C94 104 82 104 70 96Z"/></g>
+    <use href="#p-tulip" fill="#E5482F" transform="translate(98 40) rotate(16) scale(1.1)"/>
+    <use href="#p-tulip" fill="#F2A0C4" transform="translate(52 26) rotate(-6) scale(1.05)"/>
+    <use href="#p-daffodil" transform="translate(32 54) rotate(-10) scale(.78)"/>
+    <use href="#p-ranunculus" transform="translate(70 56) scale(.74)"/>
+    <use href="#p-forgetmenot" transform="translate(18 34) scale(.9)"/><use href="#p-forgetmenot" transform="translate(110 70) scale(.9)"/><use href="#p-forgetmenot" transform="translate(86 20) scale(.75)"/>
+    <g class="gouache" fill="#F6EEDC" transform="translate(3 2)"><path d="M28 86 L104 84 L74 160 L58 160Z"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M27 86 C52 82 80 82 105 84 L74 159 C68 161 62 161 57 159 Z"/><path d="M44 100 L60 150"/></g>
+    <g class="crayon" stroke="#E5482F" stroke-width="2.8"><path d="M64 122 C56 114 46 116 48 124 C50 130 60 126 64 122 C70 116 82 116 80 124 C78 130 68 126 64 122"/><path d="M62 124 C60 132 56 138 52 142"/><path d="M66 124 C70 132 74 138 78 142"/></g>
+  </symbol>
+  <symbol id="a-grapes" viewBox="0 0 84 96">
+    <g class="gouache" fill="#2D6A3E" transform="translate(2 1)"><path d="M44 22 C40 10 28 6 16 10 C20 20 32 25 44 22Z"/></g>
+    <g class="gouache" fill="#7B3B5C" transform="translate(2 2)"><path d="M9.6 36 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M41.6 36 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M57.6 40 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M33.6 50 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M49.6 53 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M41.6 66 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M33.6 79 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/></g>
+    <g class="gouache" fill="#B0638F" transform="translate(2 2)"><path d="M25.6 34 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M17.6 50 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M25.6 64 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/></g>
+    <g class="crayon" stroke="#F2A0C4" stroke-width="1.8"><path d="M14 34 C14.6 31.6 16.4 30.6 18.4 30.4"/><path d="M46 34 C46.6 31.6 48.4 30.6 50.4 30.4"/><path d="M22 48 C22.6 45.6 24.4 44.6 26.4 44.4"/><path d="M54 51 C54.6 48.6 56.4 47.6 58.4 47.4"/><path d="M46 64 C46.6 61.6 48.4 60.6 50.4 60.4"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M26 35 C27 41 37 44 42 37"/><path d="M58 41 C59 47 69 50 74 43"/><path d="M34 51 C35 57 45 60 50 53"/><path d="M26 65 C27 71 37 74 42 67"/><path d="M34 80 C35 86 45 89 50 82"/><path d="M42 27 C42 18 44 11 47 5"/><path d="M45 12 C53 6 62 10 60 17 C58 22 52 20 54 15"/><path d="M44 22 C40 11 28 7 17 10 C21 19 32 24 44 22"/></g>
+  </symbol>
+  <symbol id="a-grapes-pale" viewBox="0 0 84 96">
+    <g class="gouache" fill="#C5CFB0" transform="translate(2 1)"><path d="M44 22 C40 10 28 6 16 10 C20 20 32 25 44 22Z"/></g>
+    <g class="gouache" fill="#E9C3DE" transform="translate(2 2)"><path d="M9.6 36 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M41.6 36 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M57.6 40 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M33.6 50 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M49.6 53 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M41.6 66 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M33.6 79 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/></g>
+    <g class="gouache" fill="#F2A0C4" transform="translate(2 2)"><path d="M25.6 34 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M17.6 50 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M25.6 64 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/></g>
+    <g class="crayon" stroke="#F6EEDC" stroke-width="1.6"><path d="M26 35 C27 41 37 44 42 37"/><path d="M58 41 C59 47 69 50 74 43"/><path d="M34 51 C35 57 45 60 50 53"/><path d="M26 65 C27 71 37 74 42 67"/><path d="M34 80 C35 86 45 89 50 82"/><path d="M42 27 C42 18 44 11 47 5"/><path d="M45 12 C53 6 62 10 60 17 C58 22 52 20 54 15"/></g>
+  </symbol>
+  <symbol id="a-cheese" viewBox="0 0 110 84">
+    <g class="gouache" fill="#FBE7A1"><path d="M6 52 L70 18 L104 28 L102 34Z"/></g>
+    <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M6 52 L102 32 L103 66 L8 76Z"/></g>
+    <g class="gouache" fill="#D98E2B"><path d="M32.6 62 a5.4 5.4 0 1 0 10.8 0 a5.4 5.4 0 1 0 -10.8 0"/><path d="M61.8 52 a6.2 6.2 0 1 0 12.4 0 a6.2 6.2 0 1 0 -12.4 0"/><path d="M86 60 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><path d="M53 69 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M19.4 66 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"/></g>
+    <g class="gouache" fill="#E0A23A"><path d="M76.4 27 a3.6 3.6 0 1 0 7.2 0 a3.6 3.6 0 1 0 -7.2 0"/><path d="M55.6 31 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M4 51 L69 16 L104 27 L104 64 L7 75 Z"/><path d="M5 51 C38 44 70 36 103 30"/></g>
+  </symbol>
+  <symbol id="a-strawberries" viewBox="0 0 100 80">
+    <g transform="translate(26 28) rotate(-14)">
+      <g class="gouache" fill="#E5482F"><path d="M0 0 C10 -2 16 6 12 16 C9 24 3 28 0 30 C-3 28 -9 24 -12 16 C-16 6 -10 -2 0 0Z"/></g>
+      <g class="gouache" fill="#2D6A3E"><path d="M-9 1 L-4 -6 L0 -1 L4 -6 L9 1 L0 4Z"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M-4 8 L-4 9"/><path d="M3 10 L3 11"/><path d="M0 18 L0 19"/><path d="M-6 15 L-6 16"/><path d="M6 17 L6 18"/></g>
+    </g>
+    <g transform="translate(54 42) rotate(10)">
+      <g class="gouache" fill="#D3262B"><path d="M0 0 C10 -2 16 6 12 16 C9 24 3 28 0 30 C-3 28 -9 24 -12 16 C-16 6 -10 -2 0 0Z"/></g>
+      <g class="gouache" fill="#2D6A3E"><path d="M-9 1 L-4 -6 L0 -1 L4 -6 L9 1 L0 4Z"/></g>
+      <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M-4 8 L-4 9"/><path d="M3 10 L3 11"/><path d="M0 18 L0 19"/><path d="M-6 15 L-6 16"/><path d="M6 17 L6 18"/></g>
+    </g>
+    <g transform="translate(80 24) rotate(24)">
+      <g class="gouache" fill="#E5482F"><path d="M0 0 C10 -2 16 6 12 16 C9 24 3 28 0 30 C-3 28 -9 24 -12 16 C-16 6 -10 -2 0 0Z"/></g>
+      <g class="gouache" fill="#2D6A3E"><path d="M-9 1 L-4 -6 L0 -1 L4 -6 L9 1 L0 4Z"/></g>
+    </g>
+  </symbol>
+  <symbol id="a-teacup" viewBox="0 0 110 86">
+    <g class="gouache" fill="#A9C9E4" transform="translate(2 2)"><path d="M6 72 C30 84 80 84 104 72 C80 66 30 66 6 72Z"/></g>
+    <g class="gouache" fill="#FFFDF8" transform="translate(3 2)"><path d="M18 28 C20 56 34 68 52 68 C70 68 84 56 86 28Z"/></g>
+    <g class="gouache" fill="#D3262B"><path d="M34 44 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M39 48 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M33 50 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M58 50 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M63 54 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M57 56 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M72 38 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0"/><path d="M76 42 a2.2 2.2 0 1 0 4.4 0 a2.2 2.2 0 1 0 -4.4 0"/></g>
+    <g class="crayon" stroke="#2D6A3E" stroke-width="1.8"><path d="M43 52 L47 56"/><path d="M66 58 L71 60"/><path d="M28 52 L31 56"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M18 28 C20 56 34 68 52 68 C70 68 84 56 86 28"/><path d="M18 28 C30 34 74 34 86 28 C74 22 30 22 18 28"/><path d="M86 36 C100 34 102 52 82 54"/><path d="M6 72 C30 84 80 84 104 72 C80 66 30 66 6 72Z"/><path d="M44 16 C40 10 48 8 44 2"/><path d="M58 16 C54 10 62 8 58 2"/></g>
+  </symbol>
+  <symbol id="a-tulips" viewBox="0 0 90 130">
+    <g class="crayon" stroke="#2D6A3E" stroke-width="2.6"><path d="M45 126 C44 96 40 70 30 44"/><path d="M45 126 C46 96 50 70 62 40"/><path d="M45 126 C45 96 45 70 46 34"/></g>
+    <g class="gouache" fill="#B9C97F"><path d="M44 104 C30 94 24 80 26 68 C36 78 42 90 44 104Z"/><path d="M46 108 C60 98 66 86 64 74 C56 84 50 96 46 108Z"/></g>
+    <g class="gouache" fill="#F2A0C4"><path transform="translate(30 42) rotate(-16)" d="M-9 0 C-10 -10 -8 -16 -4 -14 L0 -20 L4 -14 C8 -16 10 -10 9 0 C6 6 -6 6 -9 0Z"/></g>
+    <g class="gouache" fill="#E5482F"><path transform="translate(46 32)" d="M-9 0 C-10 -10 -8 -16 -4 -14 L0 -20 L4 -14 C8 -16 10 -10 9 0 C6 6 -6 6 -9 0Z"/></g>
+    <g class="gouache" fill="#F2B33D"><path transform="translate(62 38) rotate(16)" d="M-9 0 C-10 -10 -8 -16 -4 -14 L0 -20 L4 -14 C8 -16 10 -10 9 0 C6 6 -6 6 -9 0Z"/></g>
+    <g class="crayon" stroke="#3A6BC9" stroke-width="2.4"><path d="M36 110 C42 104 50 114 56 106"/><path d="M45 109 C40 116 38 120 36 124"/><path d="M47 109 C52 116 55 120 58 123"/></g>
+  </symbol>
+  <symbol id="a-clock" viewBox="0 0 100 100">
+    <g class="gouache" fill="#F2B33D" transform="translate(3 3)"><path d="M50 12 C72 12 88 28 88 50 C88 72 72 88 50 88 C28 88 12 72 12 50 C12 28 28 12 50 12Z"/></g>
+    <g class="crayon" stroke="#E5482F" stroke-width="2.6"><path d="M50 10 C73 9 90 27 90 50 C91 73 73 91 50 90 C27 91 9 73 10 50 C9 30 25 11 46 10"/><path d="M50 16 L50 24"/><path d="M84 50 L76 50"/><path d="M50 84 L50 76"/><path d="M16 50 L24 50"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2.6"><path d="M50 52 L47 28"/><path d="M50 52 L52 20"/><path d="M38 92 L32 98"/><path d="M62 92 L68 98"/></g>
+  </symbol>
+  <symbol id="a-firework" viewBox="0 0 100 100">
+    <g class="crayon" stroke="#F2A0C4" stroke-width="3"><path d="M50 38 L50 8"/><path d="M59 41 L80 20"/><path d="M62 50 L92 50"/><path d="M59 59 L80 80"/><path d="M50 62 L50 92"/><path d="M41 59 L20 80"/><path d="M38 50 L8 50"/><path d="M41 41 L20 20"/></g>
+    <g class="crayon" stroke="#85AEDD" stroke-width="2.4"><path d="M66 30 L72 24"/><path d="M70 66 L76 72"/><path d="M30 70 L24 76"/><path d="M34 30 L28 24"/></g>
+    <g class="gouache" fill="#F2B33D"><path d="M47 6 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M89 50 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M47 94 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M5 50 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M78 18 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"/><path d="M17 82 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"/></g>
+  </symbol>
+  <symbol id="a-streamers" viewBox="0 0 120 80">
+    <g class="crayon" stroke-width="3.4"><path stroke="#2FA58B" d="M6 60 C16 34 26 76 38 52 C48 30 58 64 66 44"/><path stroke="#F2A0C4" d="M46 22 C58 6 66 34 78 18 C86 8 94 22 104 12"/><path stroke="#F2B33D" d="M70 70 C80 56 90 74 100 60 C106 52 112 58 116 54"/></g>
+    <g class="gouache" fill="#E5482F"><path d="M20 14 L28 10 L30 18 L22 21Z"/><path d="M86 40 L94 37 L95 45 L87 47Z"/></g>
+    <g class="gouache" fill="#3A6BC9"><path d="M52 66 L58 62 L61 69 L54 72Z"/><path d="M8 26 L14 24 L14 31Z"/></g>
+  </symbol>
+  <symbol id="a-matchbox" viewBox="0 0 110 80">
+    <g class="gouache" fill="#A9C9E4" transform="translate(2 2)"><path d="M58 24 L100 22 L101 58 L60 61Z"/></g>
+    <g class="gouache" fill="#D3262B" transform="translate(3 2)"><path d="M8 26 L70 22 L72 62 L10 66Z"/></g>
+    <g class="crayon" stroke="#F7F3EC" stroke-width="2"><path d="M34 38 L38 50 L28 42 L42 42 L32 50Z"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M8 26 L70 22 L72 62 L10 66Z"/><path d="M70 23 L100 22 L101 58 L72 60"/><path d="M22 76 L82 70"/></g>
+    <g class="gouache" fill="#E5482F"><path d="M81 66 C87 64 92 68 90 72 C88 76 82 76 80 72Z"/></g>
+  </symbol>
+  <symbol id="a-envelope" viewBox="0 0 80 100">
+    <g class="gouache" fill="#D3262B" transform="translate(3 2)"><path d="M10 8 L70 8 L72 92 L8 92Z"/></g>
+    <g class="gouache" fill="#F2B33D"><path d="M30 50 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0"/><path d="M14 80 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/><path d="M62 80 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/><path d="M38 84 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M10 8 L70 8 L72 92 L8 92Z"/><path d="M10 8 L40 38 L70 8"/><path d="M36 46 L44 46 L44 54 L36 54Z"/></g>
+  </symbol>
+  <symbol id="a-cocktail" viewBox="0 0 80 110">
+    <g class="gouache" fill="#F2A0C4" transform="translate(2 2)"><path d="M14 26 L66 26 L40 52Z"/></g>
+    <g class="crayon" stroke="#2D6A3E" stroke-width="2.6"><path d="M6 20 L74 20 L40 58Z"/><path d="M40 58 L40 96"/><path d="M22 100 C32 95 48 95 58 100"/></g>
+    <g class="gouache" fill="#D3262B"><path d="M50 18 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="1.8"><path d="M57 12 C59 6 64 2 70 2"/></g>
+  </symbol>
+  <!-- burn tools: picker icons (24 box) and the draggable tool's look, same hand as the other drawings -->
+  <symbol id="i-match" viewBox="0 0 24 24">
+    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M5.5 21 C8 17.5 10.5 14 14 10.2"/></g>
+    <g class="gouache" fill="#EE4F3A"><path d="M15.6 4.2 C18.6 3.6 20.6 5.8 20 8.4 C19.5 10.6 17 11.3 15.2 10.2 C13.4 9 13.3 5 15.6 4.2Z"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="1.5"><path d="M15.2 4.4 C18.4 3.4 21 5.6 20.2 8.6 C19.4 11 16.6 11.4 15 10 C13.6 8.8 13.4 5.4 15.6 4.2"/></g>
+  </symbol>
+  <symbol id="i-sparkler" viewBox="0 0 24 24">
+    <g class="crayon" stroke="currentColor" stroke-width="1.9"><path d="M4.5 21.5 C6 19.4 6.6 18.8 8 17.4 C9.6 15.6 10.6 14.2 12.6 12"/></g>
+    <g class="crayon" stroke="#EE4F3A" stroke-width="2"><path d="M15 3 L15.4 6.2"/><path d="M21.2 8 L18.4 9"/><path d="M17.8 15 L16.6 12.4"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="1.6"><path d="M19.8 4 L17.6 6.6"/><path d="M10.4 5.4 L12.6 7.4"/><path d="M21.6 12.2 L18.8 11.4"/></g>
+  </symbol>
+  <symbol id="i-bomb" viewBox="0 0 24 24">
+    <g class="gouache" fill="currentColor"><path d="M9.6 8.2 C13.8 7.6 17.6 10.4 17.8 14.6 C18 18.8 14.6 21.8 10.4 21.8 C6 21.9 2.6 19 2.4 15 C2.2 11.2 5.4 8.7 9.6 8.2Z"/></g>
+    <g class="crayon" stroke="currentColor" stroke-width="1.6"><path d="M11 8 C11.6 5.4 13.4 4.6 14.6 5.6 C15.6 6.6 14.2 7.6 13.6 6.6 C13 5.4 15 3.4 17.6 3.6"/></g>
+    <g class="crayon" stroke="#EE4F3A" stroke-width="2"><path d="M19.6 1.6 L20 3.2"/><path d="M22.4 4 L20.8 4.4"/><path d="M21.6 6.6 L20.4 5.6"/></g>
+  </symbol>
+  <symbol id="a-match" viewBox="0 0 56 150">
+    <g class="gouache" fill="#EBC98A" transform="translate(2 1)"><path d="M25.4 30 C27.6 60 30.2 96 30.6 146 L35.2 145.6 C34.8 96 32 60 30.4 30Z"/></g>
+    <g class="crayon" stroke="#2A1A14" stroke-width="2.2"><path d="M25.6 31 C27.4 60 30 98 30.2 145.4 C31.6 146.6 33.6 146.6 35 145.2 C34.6 98 32 60 30.8 30.6"/></g>
+    <g class="gouache" fill="#EE4F3A" transform="translate(1.5 1)"><path d="M27.4 6.6 C34.8 6.2 38.4 13 37 20.4 C35.8 27.4 31.4 31.6 26.6 31 C21 30.4 18.4 24.6 19 18.2 C19.6 12 22 6.8 27.4 6.6Z"/></g>
+    <g class="crayon" stroke="#2A1A14" stroke-width="2.4"><path d="M26.6 6.8 C34.4 5.8 38.8 12.6 37.2 20.6 C35.8 27.6 31.2 31.6 26.4 31 C20.6 30.2 18.2 24.4 19 18 C19.8 11.6 22.6 7.4 27.8 6.6"/></g>
+    <g class="crayon" stroke="#F3EE9E" stroke-width="2.2"><path d="M23.6 14.4 C24.2 12.4 25.4 11.2 27 10.8"/></g>
+  </symbol>
+  <symbol id="a-sparkler" viewBox="0 0 56 150">
+    <g class="crayon" stroke="#B9B6AE" stroke-width="2.4"><path d="M27.8 24 C28.6 50 29.4 80 28.6 104 C28.2 118 29.8 132 29.2 148"/></g>
+    <g class="crayon" stroke="#3A2A22" stroke-width="5.6"><path d="M27.6 26 C28.2 40 28.8 52 28.4 64 C28.2 74 29 82 28.8 92"/></g>
+    <g class="crayon" stroke="#6B5444" stroke-width="1.6"><path d="M26.2 34 L30.4 38"/><path d="M26.4 48 L30.2 51.6"/><path d="M26.6 62 L30.4 65"/><path d="M26.8 76 L30.4 79.4"/></g>
+    <g class="crayon" stroke="#F3EE9E" stroke-width="2.6"><path d="M28 13 L27.4 3"/><path d="M33 15.6 L41.6 9"/><path d="M22.6 15.4 L14.6 9.8"/></g>
+    <g class="crayon" stroke="#E19BC2" stroke-width="2.4"><path d="M34.6 20.4 L44.4 20"/><path d="M21.4 20.8 L11.6 21.6"/><path d="M31.8 13.4 L35.6 4.6"/></g>
+    <g class="crayon" stroke="#EE4F3A" stroke-width="2.2"><path d="M24.2 13.2 L20.4 5"/><path d="M33.4 24.2 L39.2 29.4"/></g>
+  </symbol>
+  <symbol id="a-bomb" viewBox="0 0 84 112">
+    <g class="gouache" fill="#2A1A14"><path d="M40.6 49.2 C57 47.6 73.6 60.4 73.4 79.4 C73.2 97 59.6 110.6 41.4 110.4 C23.4 110.2 10.4 97.6 10.8 80.6 C11.2 63 23.6 50.8 40.6 49.2Z"/></g>
+    <g class="gouache" fill="#2A1A14"><path d="M33 41.4 C38.8 40.2 45.2 40.4 51.2 41.6 L52 53 C45.6 54.6 38.4 54.4 32.4 53Z"/></g>
+    <g class="crayon" stroke="#F3EE9E" stroke-width="2.2"><path d="M39.8 49.6 C56.6 47.4 74.4 60.6 73.8 79.8 C73.2 97.6 59.2 111 41 110.6 C22.6 110.2 9.6 97 10.6 80.2 C11.6 64.2 22.2 53.4 36 50.2"/><path d="M33.2 41.6 C39 40.2 45.4 40.6 51 41.4 L51.8 52.4"/><path d="M32.6 52.6 L33 42.2"/></g>
+    <g class="gouache" fill="#F3EE9E" transform="translate(1 0)"><path d="M21.6 72.6 C23.8 64.8 30 60 36.8 59.2 C32.4 63.4 28.4 68.8 26.2 75.2 C25 78.4 20.8 76.4 21.6 72.6Z"/></g>
+    <g class="crayon" stroke="#E19BC2" stroke-width="2"><path d="M54 98 L55.2 99.6"/><path d="M60.4 91.6 L61.8 92.6"/></g>
+  </symbol>
+  <symbol id="a-flame" viewBox="0 0 28 46">
+    <g class="gouache" fill="#EE4F3A"><path d="M14.6 1.6 C17.4 8.6 25.8 15.4 25.4 27.6 C25 37.8 20 44.2 13.6 44.4 C7 44.6 2.6 38.2 2.8 30 C3 22.4 7.2 18.6 8.6 12.4 C10 15.2 10.6 17.6 12 19 C12.8 12.6 12.4 7 14.6 1.6Z"/></g>
+    <g class="gouache" fill="#F3EE9E" transform="translate(1 0)"><path d="M14 18.4 C16.8 24 19.8 28.4 19.2 34.4 C18.8 39.4 16.4 42 13.4 42 C10 42 8 39 8.2 35 C8.4 30.6 11.6 25.4 14 18.4Z"/></g>
+    <g class="crayon" stroke="#86301F" stroke-width="1.6"><path d="M14.6 2.4 C17.6 9.4 25.4 15.8 25 27.4 C24.6 37.4 19.8 43.8 13.6 44"/><path d="M8.8 13 C7.4 18.8 3.4 22.8 3.2 30.2"/></g>
+  </symbol>
+  <symbol id="a-spark" viewBox="0 0 48 48">
+    <g class="crayon" stroke="#F3EE9E" stroke-width="2.8"><path d="M24 17 L23.4 4"/><path d="M30.6 26.6 L42.4 31"/><path d="M17.6 27.4 L6.8 34"/><path d="M29 19.4 L37.6 9.6"/></g>
+    <g class="crayon" stroke="#E19BC2" stroke-width="2.6"><path d="M31.4 22.4 L44 20.8"/><path d="M16.6 21.4 L4.4 17.6"/><path d="M24.6 31 L25.8 43.4"/></g>
+    <g class="crayon" stroke="#EE4F3A" stroke-width="2.4"><path d="M19.2 18 L11 8.6"/><path d="M28.6 29.6 L35.4 39.6"/><path d="M19.8 30 L14.6 41"/></g>
+    <g class="gouache" fill="#FFFBE0"><path d="M24 19.6 C27 19.4 28.6 21.6 28.4 24.2 C28.2 26.8 26.2 28.4 23.8 28.2 C21.2 28 19.6 26 19.8 23.6 C20 21.4 21.6 19.8 24 19.6Z"/></g>
+  </symbol>
+  <symbol id="a-fuse" viewBox="0 0 16 36">
+    <g class="crayon" stroke="#C9A43A" stroke-width="2.8"><path d="M8 35.6 C3.6 32 3.4 28 7.6 26 C12 24 12.6 20.2 8.4 18.4 C4 16.6 3.4 12.8 7.4 10.6 C11.4 8.4 11.4 4.6 8 1"/></g>
+    <g class="crayon" stroke="#F3EE9E" stroke-width="1.4" stroke-dasharray="2 3.4"><path d="M8 35.6 C3.6 32 3.4 28 7.6 26 C12 24 12.6 20.2 8.4 18.4 C4 16.6 3.4 12.8 7.4 10.6 C11.4 8.4 11.4 4.6 8 1"/></g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <p class="mark">a eulogy for 2026</p>
+  <button class="mute" id="mute" type="button" aria-pressed="false">Sound on</button>
+</header>
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Goodbye 2026</span><b>✲</b><span>Hello 2027</span><b>✲</b><span>Goodbye 2026</span><b>✲</b><span>Hello 2027</span><b>✲</b><span>Goodbye 2026</span><b>✲</b><span>Hello 2027</span><b>✲</b>
+  <span>Goodbye 2026</span><b>✲</b><span>Hello 2027</span><b>✲</b><span>Goodbye 2026</span><b>✲</b><span>Hello 2027</span><b>✲</b><span>Goodbye 2026</span><b>✲</b><span>Hello 2027</span><b>✲</b>
+</div></div>
+
+<main id="main">
+  <section class="phase" id="intro" aria-labelledby="intro-title">
+    <p class="rule-row"><span>RIP ②⓪②⑥</span><i></i><span>the last night</span></p>
+    <div class="hero">
+      <span class="tag pink t1" aria-hidden="true">Fresh start</span>
+      <span class="tag t2" aria-hidden="true">No regrets</span>
+      <svg class="toast art" aria-hidden="true" focusable="false" viewBox="0 0 240 200"><use href="#a-toast"/></svg>
+      <h1 class="year" id="intro-title" tabindex="-1">2026</h1>
+    </div>
+    <p class="kicker">a ritual for the last night of the year</p>
+    <div class="lede">
+      <button class="cta" id="begin" type="button"><span class="face" aria-hidden="true"></span>write this year a eulogy.<svg class="arrow" aria-hidden="true" focusable="false" viewBox="0 0 60 30"><use href="#a-arrow"/></svg></button>
+      <p>what you will remember, what you will leave behind.</p>
+      <p>i promise it will be safe with me.</p>
+    </div>
+  </section>
+
+  <section class="phase" id="write" aria-labelledby="write-title">
+    <div class="scatter" aria-hidden="true" data-scatter="write"></div>
+    <p class="rule-row"><span>eulogy nº 2026</span><i></i><span>for your eyes only</span></p>
+    <h2 id="write-title" tabindex="-1">dear 2026,</h2>
+    <form id="form" action="javascript:void 0" novalidate>
+      <div class="field">
+        <label for="f-text" class="sr-only">Your eulogy for 2026</label>
+        <textarea id="f-text" name="text" rows="5" maxlength="1200" aria-describedby="count"
+          placeholder="i'll remember…&#10;i'm leaving behind…"></textarea>
+        <p class="count" id="count">0 / 1200</p>
+      </div>
+      <fieldset class="choices">
+        <legend class="kicker">Choose your paper</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="paper" value="menu" checked><span>
+            <i class="mini menu" aria-hidden="true"><svg viewBox="0 0 100 80" style="width:30%;left:6%;top:10%"><use href="#a-clock"/></svg><svg viewBox="0 0 50 140" style="width:13%;right:10%;bottom:8%"><use href="#a-candlestick"/></svg></i>
+            <b class="label">Menu card</b></span></label>
+          <label class="chip"><input type="radio" name="paper" value="line"><span>
+            <i class="mini line" aria-hidden="true"><svg viewBox="0 0 130 164" style="width:34%;left:33%;top:4%"><use href="#a-bouquet"/></svg></i>
+            <b class="label">Line drawing</b></span></label>
+          <label class="chip"><input type="radio" name="paper" value="collage"><span>
+            <i class="mini collage" aria-hidden="true"><svg viewBox="0 0 120 90" style="width:34%;left:8%;top:12%"><use href="#a-clementines"/></svg><svg viewBox="0 0 40 40" style="width:24%;right:12%;top:14%;color:var(--brick)"><use href="#a-star"/></svg></i>
+            <b class="label">Cut paper</b></span></label>
+        </div>
+      </fieldset>
+      <canvas id="preview" aria-hidden="true"></canvas>
+      <p class="msg" id="write-msg" role="status" aria-live="polite"></p>
+      <div class="form-end">
+        <button class="btn" type="submit">Finish the eulogy</button>
+        <p class="private">your words never leave this device.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="phase" id="stage" aria-labelledby="stage-title">
+    <h2 class="sr-only" id="stage-title" tabindex="-1">Burn the eulogy</h2>
+    <fieldset class="choices paper-ui" id="burns">
+      <legend class="kicker">Burn it with</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="burn" value="match" checked><span><svg aria-hidden="true"><use href="#i-match"/></svg>Match</span></label>
+        <label class="chip"><input type="radio" name="burn" value="sparkler"><span><svg aria-hidden="true"><use href="#i-sparkler"/></svg>Sparkler</span></label>
+        <label class="chip"><input type="radio" name="burn" value="bomb"><span><svg aria-hidden="true"><use href="#i-bomb"/></svg>Bomb</span></label>
+      </div>
+    </fieldset>
+    <div class="cue paper-ui">
+      <p class="prompt" id="hint" aria-live="polite">strike the match, make a wish</p>
+      <p class="how">drag it onto the paper, or tap the paper</p>
+    </div>
+    <div class="stack" id="stack"><canvas id="paper" role="img"></canvas></div>
+    <button class="link paper-ui" id="edit" type="button">Edit the eulogy</button>
+  </section>
+
+  <section class="phase" id="ashes" aria-labelledby="ashes-title">
+    <div class="scatter" aria-hidden="true" data-scatter="ashes"></div>
+    <p class="bye">goodbye, 2026.</p>
+    <div class="farewell">
+      <h2 class="hello" id="ashes-title" tabindex="-1"><span>Hello</span><span>2027</span></h2>
+      <svg class="art ram" aria-hidden="true" focusable="false" viewBox="0 0 190 150"><use href="#a-ram-party"/></svg>
+      <svg class="art star" aria-hidden="true" focusable="false" viewBox="0 0 40 40"><use href="#a-star"/></svg>
+    </div>
+    <div class="actions">
+      <button class="btn" id="again" type="button">Burn another</button>
+      <button class="btn ghost" id="share" type="button">Share this ritual</button>
+    </div>
+    <p class="msg" id="share-msg" role="status" aria-live="polite"></p>
+    <p class="gone">nothing was saved. it's really gone.</p>
+  </section>
+</main>
+
+<div class="stripes" aria-hidden="true">
+  <div class="scatter" data-scatter="stripes"></div>
+</div>
+<footer class="cheers">
+  <div class="zig" aria-hidden="true"></div>
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Happy new year</span><b>☺</b><span>Bonne année</span><b>☺</b><span>Feliz año nuevo</span><b>☺</b><span>新年快乐</span><b>☺</b><span>Akemashite omedetō</span><b>☺</b><span>Prosit Neujahr</span><b>☺</b><span>Godt nytt år</span><b>☺</b>
+    <span>Happy new year</span><b>☺</b><span>Bonne année</span><b>☺</b><span>Feliz año nuevo</span><b>☺</b><span>新年快乐</span><b>☺</b><span>Akemashite omedetō</span><b>☺</b><span>Prosit Neujahr</span><b>☺</b><span>Godt nytt år</span><b>☺</b>
+  </div></div>
+  <p class="rule-row"><span>est. 2026</span><i></i><span>burn after reading</span></p>
+</footer>
+
+<button class="tool" id="tool" type="button" data-tool="match" aria-label="Burn the eulogy with the match">
+  <svg class="look" aria-hidden="true" focusable="false" viewBox="0 0 56 150"><use href="#a-match"/></svg>
+  <span class="body"></span>
+  <span class="fuse"><svg class="cord" aria-hidden="true" focusable="false" viewBox="0 0 16 36" preserveAspectRatio="xMidYMax slice"><use href="#a-fuse"/></svg><span class="sparkle"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48"><use href="#a-spark"/></svg></span></span>
+  <span class="tip"><span class="flame"><svg class="fl" aria-hidden="true" focusable="false" viewBox="0 0 28 46"><use href="#a-flame"/></svg><svg class="sp" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><use href="#a-spark"/></svg></span></span>
+</button>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const form = $('form'), paper = $('paper'), tool = $('tool'), fx = $('fx');
+  const fxc = fx.getContext('2d');
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (list) => list[(Math.random() * list.length) | 0];
+
+  const MAX_CHARS = 1200;
+  const SCORCH = 34, CHAR = 12, GLOW = 4.5;     // band widths ahead of the fire front, CSS px
+  const NOISE_RAMP = 90;                         // noise fades in over this distance, so the fire starts exactly at the touch
+  const PIXEL_BUDGET = 520000;                   // max burn canvas pixels, keeps phones smooth
+
+  // ---------- papers: how the eulogy looks ----------
+  const face = (family) => (w) => (s) => `${w} ${s}px ${family}`;
+  const display = face('Imbue, "Times New Roman", serif'), sans = face('Figtree, system-ui, sans-serif');
+  const mono = face('"DM Mono", ui-monospace, monospace');
+  const C = { brick: '#9B3B2A', peri: '#85AEDD', butter: '#F3EE9E', pink: '#E19BC2', tomato: '#EE4F3A', ochre: '#C9A43A', forest: '#0F4A2B', ink: '#2A1A14' };
+  // measured on a 420px-wide card. pad: [sides, top, bottom]. type: [font, size, line height, { upper, track }]
+  const PAPERS = {
+    menu: {
+      label: 'menu card', color: '#F6EEDC', edge: 'zig', pad: [72, 80, 92],
+      type: { kicker: [sans(700), 12, 18, { upper: true, track: 3 }], title: [display(500), 104, 90],
+        body: [sans(500), 18, 26] },
+      ink: { kicker: C.brick, title: C.brick, body: C.ink, rule: C.brick },
+      decor: drawMenu,
+    },
+    line: {
+      label: 'line drawing', color: '#F2C4D8', pad: [40, 78, 180],
+      type: { kicker: [mono(500), 12.5, 18, { upper: true, track: 2.5 }], title: [display(500), 104, 90],
+        body: [mono(400), 15.5, 25] },
+      ink: { kicker: C.brick, title: C.brick, body: '#7A2618', rule: C.brick },
+      decor: drawLine,
+    },
+    collage: {
+      label: 'cut paper', color: C.butter, pad: [46, 96, 104],
+      type: { kicker: [sans(700), 12, 18, { upper: true, track: 3 }], title: [display(500), 104, 90],
+        body: [sans(500), 18, 26] },
+      ink: { kicker: C.forest, title: C.forest, body: C.forest, rule: C.forest },
+      decor: drawCollage,
+    },
+  };
+
+  // ---------- motif placement: data, not drawing code ----------
+  // entry: { m: motif, pose, x, y, w, r, flip, c }. pose picks a variant drawing (a-horse-gallop); c paints it in one colour.
+  // On cards x, y, w are in 420-wide card units, x < 0 counts from the right edge and y < 0 from the bottom.
+  // On pages x, y are CSS lengths within the section and w is px (scaled down on phones).
+  const motifId = (e) => e.m + (e.pose ? '-' + e.pose : '');
+  // each paper owns its drawings: menu = the table (glasses, clock, cake, cheese, tea), line = one tomato crayon
+  // (flowers, hat, firework, matches), collage = cut paper (clementines, cocktail, lucky envelope, stars).
+  // Only the horse and ram appear on all three, each time in a different pose.
+  const CARDS = {
+    menu: { line: C.brick, items: [
+      { m: 'cheers', x: 50, y: 42, w: 64, r: -6 }, { m: 'clock', x: -42, y: 46, w: 50, r: 8 },
+      { m: 'horse', x: 56, y: -50, w: 86, r: -3 },
+      { m: 'ram', pose: 'party', x: -52, y: -50, w: 76, r: 3, flip: true },
+    ], side: ['candlestick', 'teacup', 'cheese', 'cakeslice', 'grapes'] },
+    line: { line: C.tomato, mono: C.tomato, items: [
+      { m: 'firework', x: 40, y: 40, w: 46 }, { m: 'phat', x: 120, y: 34, w: 26, r: 10 },
+      { m: 'ram', pose: 'hop', x: -54, y: 42, w: 70, r: 6, flip: true },
+      { m: 'horse', pose: 'back', x: 68, y: -62, w: 108, r: -2 },
+      { m: 'matchbox', x: 182, y: -64, w: 40, r: 6 }, { m: 'tulips', x: 176, y: -26, w: 30, r: -4 },
+      { m: 'bouquet', x: -92, y: -82, w: 92, r: 4 },
+    ] },
+    collage: { items: [
+      { m: 'clementines', x: 50, y: 52, w: 56, r: -8, c: C.tomato }, { m: 'cocktail', x: 300, y: 42, w: 30, r: 14, c: C.peri },
+      { m: 'horse', pose: 'gallop', x: 64, y: -54, w: 98, r: -4, c: C.tomato, flip: true },
+      { m: 'envelope', x: 262, y: -46, w: 24, r: 10, c: C.forest },
+      { m: 'ram', pose: 'up', x: -54, y: -52, w: 76, r: 2, c: C.peri },
+    ] },
+  };
+  const SIDE_W = { candlestick: 22, teacup: 50, cheese: 46, cakeslice: 50, grapes: 38 };
+  function place(ctx, w, h, k, items, line, mono) {
+    for (const e of items) art(ctx, motifId(e), e.x < 0 ? w + e.x * k : e.x * k, e.y < 0 ? h + e.y * k : e.y * k, e.w * k, e.r || 0, line, e.c || mono, e.flip);
+  }
+  const SCATTER = {
+    stripes: { wide: [{ m: 'bouquet', x: '25%', y: '58%', w: 120, r: -6 }, { m: 'cheers', x: '70%', y: '70%', w: 150, r: -6 }],
+      narrow: [{ m: 'bouquet', x: '22%', y: '56%', w: 84, r: -6 }, { m: 'cheers', x: '76%', y: '74%', w: 110, r: -6 }] },
+    write: { wide: [{ m: 'tulips', x: '13%', y: '150px', w: 84, r: -8 }, { m: 'teacup', x: '87%', y: '180px', w: 110, r: 6 },
+        { m: 'cheese', x: '10%', y: '560px', w: 100, r: -6 }, { m: 'grapes-pale', x: '67%', y: '185px', w: 220, r: 10 }, { m: 'matchbox', x: '12%', y: '940px', w: 96, r: -10 }],
+      narrow: [{ m: 'cheese', x: '9%', y: '112px', w: 50, r: -10 }, { m: 'grapes-pale', x: '80%', y: '134px', w: 140, r: 10 }] },
+    ashes: { wide: [{ m: 'firework', x: '14%', y: '18%', w: 110 }, { m: 'firework', x: '88%', y: '12%', w: 80 }, { m: 'cheers', x: '87%', y: '56%', w: 150, r: 6 },
+        { m: 'bouquet', x: '11%', y: '50%', w: 110, r: -8 }, { m: 'streamers', x: '19%', y: '86%', w: 120 }, { m: 'daffodils', x: '84%', y: '84%', w: 80, r: 8 },
+        { m: 'horse', pose: 'gallop', x: '6%', y: '96%', w: 90 }, { word: 'hello', x: '24%', y: '34%', w: 40, r: -8, c: C.pink }, { word: 'again', x: '76%', y: '32%', w: 40, r: 6, c: C.butter }],
+      narrow: [{ m: 'firework', x: '12%', y: '5%', w: 58 }, { m: 'cheers', x: '86%', y: '5%', w: 80, r: 6 }, { m: 'streamers', x: '14%', y: '64%', w: 70 }, { m: 'ranunculus', x: '89%', y: '68%', w: 46, r: 10 }] },
+  };
+  // page scatters are built once from the table; every drawing is a <use> of the shared library
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  for (const layer of document.querySelectorAll('[data-scatter]')) {
+    for (const [size, items] of Object.entries(SCATTER[layer.dataset.scatter])) for (const e of items) {
+      let el;
+      if (e.word) { el = document.createElement('span'); el.className = `word ${size}`; el.textContent = e.word; el.style.color = e.c; }
+      else {
+        el = document.createElementNS(SVGNS, 'svg');
+        el.setAttribute('class', `art ${size}`);
+        el.setAttribute('viewBox', $('a-' + motifId(e)).getAttribute('viewBox'));
+        const use = document.createElementNS(SVGNS, 'use');
+        use.setAttribute('href', '#a-' + motifId(e));
+        el.append(use);
+      }
+      el.style.cssText += `left:${e.x};top:${e.y};--w:${e.w}px;--r:${e.r || 0}deg;--f:${e.flip ? -1 : 1}`;
+      layer.append(el);
+    }
+  }
+
+  // ---------- burns: same per-pixel engine, different data ----------
+  // optional effect fields (only the bomb sets them): placeOnDrop, fuseS, flash, shake, shockwave, debris, smokeBurst
+  const BURNS = {
+    match: {
+      label: 'match', art: ['a-match', '0 0 56 150'], prompt: 'strike the match, make a wish',
+      durationS: 7, settleS: 1.1, noiseAmount: 75, bloom: 44,
+      glow: [[255, 215, 120], [255, 65, 15]], char: [[26, 15, 9], [88, 47, 21]], scorch: [92, 52, 22],
+      emit: { kind: 'ember', rate: .045, colors: ['#ffb627', '#e8501a'] }, smokeRate: .004,
+      sound: { pops: 38, hiss: .035, gain: .32, highpass: 700 },
+    },
+    sparkler: {
+      label: 'sparkler', art: ['a-sparkler', '0 0 56 150'], prompt: 'a little sparkle for the new year',
+      durationS: 4, settleS: 1.1, noiseAmount: 115, bloom: 44,
+      glow: [[255, 255, 245], [255, 205, 90]], char: [[30, 24, 22], [84, 64, 44]], scorch: [96, 74, 50],
+      emit: { kind: 'spark', rate: .09, speed: [60, 170], colors: ['#F3EE9E', '#E19BC2', '#EE4F3A', '#85AEDD'] }, smokeRate: 0,
+      sound: { pops: 170, hiss: .06, gain: .24, highpass: 2200 },
+    },
+    bomb: {
+      label: 'bomb', art: ['a-bomb', '0 0 84 112'], prompt: 'sometimes you need to break sh*t to make sh*t',
+      durationS: 1.1, settleS: 2.6, noiseAmount: 60, bloom: 120,
+      glow: [[255, 250, 225], [255, 110, 20]], char: [[20, 12, 8], [70, 36, 16]], scorch: [80, 40, 16],
+      emit: { kind: 'spark', rate: .08, speed: [150, 420], colors: ['#F3EE9E', '#ff8a1f', '#EE4F3A'] }, smokeRate: .02,
+      sound: { pops: 60, hiss: .05, gain: .3, highpass: 500 },
+      placeOnDrop: true, fuseS: 1.5, flash: true, shake: true, shockwave: true, debris: 70, smokeBurst: 36,
+    },
+  };
+
+  const headingFor = { intro: 'intro-title', write: 'write-title', paper: 'stage-title', ashes: 'ashes-title' };
+  let phase = 'intro';
+  // canvas text needs the web fonts loaded before the paper is drawn; give up after 2.5s (offline)
+  const fontsReady = Promise.race([
+    document.fonts ? Promise.all(['500 90px Imbue', '500 18px Figtree', '700 12px Figtree', '400 15px "DM Mono"', '500 12px "DM Mono"']
+      .map((f) => document.fonts.load(f))).catch(() => {}) : Promise.resolve(),
+    new Promise((r) => setTimeout(r, 2500)),
+  ]);
+  let eulogy = null;     // { title, text, paper, burn }
+  let burn = null;       // pixels + noise for the rendered paper; the fire front once lit
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  // ---------- phase machine ----------
+  const enter = {
+    intro() {},
+    write() {
+      $('write-msg').textContent = '';
+      fontsReady.then(updatePreview);
+    },
+    paper() {
+      tool.classList.remove('spent', 'dragging', 'flying', 'lit');
+      moveTool(0, 0);
+      paper.classList.remove('fading');
+      $('stack').classList.remove('gone');
+      chooseBurn(eulogy.burn);
+      armedAt = performance.now() + 600;      // a double-click on "Finish" must not ignite
+      fontsReady.then(() => { if (phase === 'paper') preparePaper(); });
+    },
+    burning() {
+      const B = burn.B;
+      if (reducedMotion()) {
+        tool.classList.add('spent');
+        paper.classList.add('fading');
+        later(() => setPhase('ashes'), 2000);
+        return;
+      }
+      const light = () => {
+        tool.classList.add('spent');
+        detonate(B);
+        crackle(B);
+        burn.start = performance.now();
+      };
+      if (!B.fuseS) return light();
+      tool.style.setProperty('--fuse', B.fuseS + 's');
+      tool.classList.add('lit');
+      fuseHiss(B.fuseS);
+      later(light, B.fuseS * 1000);
+    },
+    ashes() {
+      $('share-msg').textContent = '';
+      burn = null;
+      if (!reducedMotion()) later(() => fireworks($('ashes-title'), CONFETTI), 2700);
+    },
+  };
+
+  function setPhase(p) {
+    timers.forEach(clearTimeout);
+    timers = [];
+    phase = p;
+    document.body.dataset.phase = p;
+    if (p === 'write' || p === 'paper') for (const q of particles) if (q.kind === 'confetti') q.life = Math.min(q.life, q.age + .6);
+    if (p !== 'burning') window.scrollTo(0, 0);   // burning shares the paper's screen; keep it where it is
+    enter[p]();
+    if (headingFor[p]) $(headingFor[p]).focus({ preventScroll: true });
+  }
+
+  // ---------- write ----------
+  $('begin').addEventListener('click', () => { initAudio(); setPhase('write'); });
+
+  // the eulogy as the form says right now; the preview shows the placeholder while the box is empty
+  function draftEulogy(withPlaceholder) {
+    const data = new FormData(form), text = String(data.get('text') || '').trim();
+    return { title: 'In loving memory of 2026',
+      text: text || (withPlaceholder ? $('f-text').placeholder : ''),
+      paper: data.get('paper') || 'menu', burn: eulogy ? eulogy.burn : 'match' };
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const draft = draftEulogy(false);
+    if (!draft.text) {
+      $('write-msg').textContent = 'Every year deserves a few words. Write anything, even one line.';
+      $('f-text').focus();
+      return;
+    }
+    eulogy = draft;
+    setPhase('paper');
+  });
+
+  let previewQueued = false;
+  function updatePreview() {
+    $('count').textContent = `${$('f-text').value.length} / ${MAX_CHARS}`;
+    if (previewQueued) return;
+    previewQueued = true;
+    requestAnimationFrame(() => {
+      previewQueued = false;
+      if (phase === 'write') renderPaper(draftEulogy(true), $('preview'), 420);
+    });
+  }
+  form.addEventListener('input', updatePreview);
+  form.addEventListener('change', updatePreview);
+
+  $('edit').addEventListener('click', () => setPhase('write'));
+
+  $('again').addEventListener('click', () => {
+    form.reset();
+    eulogy = null;
+    paperSeed = newSeed();
+    setPhase('intro');
+  });
+
+  // ---------- burn picker ----------
+  function chooseBurn(id) {
+    eulogy.burn = id;
+    document.querySelector(`input[name="burn"][value="${id}"]`).checked = true;
+    tool.dataset.tool = id;
+    tool.setAttribute('aria-label', `Burn the eulogy with the ${BURNS[id].label}`);
+    $('hint').textContent = BURNS[id].prompt;
+    const look = tool.querySelector('.look');
+    look.setAttribute('viewBox', BURNS[id].art[1]);
+    look.firstElementChild.setAttribute('href', '#' + BURNS[id].art[0]);
+  }
+  $('burns').addEventListener('change', (e) => chooseBurn(e.target.value));
+
+  // ---------- paper rendering (one renderer for paper and burn) ----------
+  function wrap(text, maxW, measure) {
+    const lines = [];
+    for (const para of text.replace(/\n{3,}/g, '\n\n').split('\n')) {
+      if (!para.trim()) { lines.push(''); continue; }
+      let line = '';
+      for (let word of para.split(/\s+/).filter(Boolean)) {
+        while (measure(word) > maxW) {   // break very long words
+          let n = word.length;
+          while (n > 1 && measure(word.slice(0, n)) > maxW) n--;
+          if (line) { lines.push(line); line = ''; }
+          lines.push(word.slice(0, n));
+          word = word.slice(n);
+        }
+        const next = line ? line + ' ' + word : word;
+        if (line && measure(next) > maxW) { lines.push(line); line = word; }
+        else line = next;
+      }
+      if (line) lines.push(line);
+    }
+    return lines;
+  }
+
+  // the title "In loving memory of 2026" is set as a small kicker over a big year, like a ticket's date
+  function layout(ctx, e, P, w) {
+    const k = w / 420, [px, pt, pb] = P.pad.map((v) => v * k), inner = w - px * 2;
+    const fit = Math.max(.72, Math.min(1, 1 - (e.text.length - 350) / 2000));   // longer eulogies get smaller type
+    const ops = [];
+    let y = pt;
+    const text = (str, role, align = 'center', scale = 1) => {
+      const [font, size0, lh0, x = {}] = P.type[role], size = size0 * k * scale, f = font(size), track = (x.track || 0) * k;
+      ctx.font = f;
+      const measure = (t) => ctx.measureText(t).width + track * t.length;
+      for (const line of wrap(x.upper ? str.toUpperCase() : str, inner, measure)) {
+        if (line) ops.push({ line, font: f, color: P.ink[role], align, y: y + size * .8, track, w: measure(line) - track });
+        y += lh0 * k * scale;
+      }
+    };
+    const cut = e.title.lastIndexOf(' ');
+    text(e.title.slice(0, cut), 'kicker');
+    y += 8 * k;
+    text(e.title.slice(cut + 1), 'title');
+    y += 14 * k;
+    const ruleY = y;
+    y += 26 * k;
+    text(e.text, 'body', 'center', fit);
+    return { ops, h: Math.ceil(y + pb), px, k, ruleY };
+  }
+
+  // paper textures use a seeded random so the preview and the real card match and nothing jumps while typing
+  const newSeed = () => (Math.random() * 4294967296) >>> 0;
+  let paperSeed = newSeed();
+  function seeded(a) {
+    return () => {
+      a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const offscreen = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
+
+  // risograph grain: a tile of dots whose density drifts, used as a destination-in mask
+  const grainTiles = new Map();
+  function grainTile(density) {
+    if (grainTiles.has(density)) return grainTiles.get(density);
+    const N = 256, c = offscreen(N, N), g = c.getContext('2d'), img = g.createImageData(N, N), d = img.data, rnd = seeded(7);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const p = density + .3 * (vnoise(x / 22, y / 22) - .5);
+      if (rnd() < p) d[(y * N + x) * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    grainTiles.set(density, c);
+    return c;
+  }
+  function stipple(canvas, density) {
+    const g = canvas.getContext('2d');
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'destination-in';
+    g.fillStyle = g.createPattern(grainTile(density), 'repeat');
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.restore();
+  }
+
+  // a drawing from the page's <symbol id="a-…">, rasterised once per size: riso groups get grain, then solid and line on top
+  const artCache = new Map();
+  const KIND = { riso: 'riso', gouache: 'riso', solid: 'solid', line: 'line', crayon: 'line' };
+  function artSprite(id, pxW, lineColor, mono) {
+    const key = `${id}|${pxW | 0}|${lineColor}|${mono || ''}`;
+    if (artCache.has(key)) return artCache.get(key);
+    const sym = $('a-' + id), [, , vw, vh] = sym.getAttribute('viewBox').split(' ').map(Number), sc = (pxW | 0) / vw;
+    const out = offscreen(pxW, vh * sc), riso = offscreen(out.width, out.height);
+    const paint = { riso: riso.getContext('2d'), solid: out.getContext('2d'), line: out.getContext('2d') };
+    const deferred = [];
+    const color = (c) => mono || (c === 'currentColor' ? lineColor : c);
+    const draw = (d, m, s) => {
+      const g = paint[s.kind];
+      g.setTransform(m);
+      if (s.kind === 'line') { g.strokeStyle = color(s.stroke); g.lineWidth = s.width; g.lineCap = g.lineJoin = 'round'; g.stroke(new Path2D(d)); }
+      else { g.fillStyle = color(s.fill); g.fill(new Path2D(d)); }
+    };
+    const visit = (el, m, st) => {
+      const t = el.transform && el.transform.baseVal.consolidate();
+      const mm = t ? m.multiply(DOMMatrix.fromMatrix(t.matrix)) : m;
+      const s = { kind: KIND[[...el.classList].find((c) => KIND[c])] || st.kind,
+        fill: el.getAttribute('fill') || st.fill, stroke: el.getAttribute('stroke') || st.stroke, width: +(el.getAttribute('stroke-width') || st.width) };
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'path') (s.kind === 'riso' ? draw : (...a) => deferred.push(a))(el.getAttribute('d'), mm, s);
+      else if (tag === 'use') visit($(el.getAttribute('href').slice(1)), mm, s);   // a shared part, e.g. the horse's body
+      else for (const c of el.children) visit(c, mm, s);
+    };
+    const init = { kind: 'solid', fill: '#000', stroke: 'currentColor', width: 1 }, base = new DOMMatrix().scale(sc);
+    for (const c of sym.children) visit(c, base, init);
+    stipple(riso, .62);
+    paint.solid.drawImage(riso, 0, 0);
+    for (const a of deferred) draw(...a);
+    artCache.set(key, out);
+    return out;
+  }
+  // place a drawing w CSS px wide, centred on (x, y), turned by rot degrees, optionally mirrored
+  function art(ctx, id, x, y, w, rot, lineColor, mono, flip) {
+    const s = ctx.getTransform().a, sprite = artSprite(id, w * s, lineColor, mono), h = sprite.height / s;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot * Math.PI / 180);
+    if (flip) ctx.scale(-1, 1);
+    ctx.drawImage(sprite, -w / 2, -h / 2, w, h);
+    ctx.restore();
+    return h;
+  }
+
+  // ticket: rounded card, a half-moon notch either side at the perforation, optional zigzag ends
+  function ticket(ctx, w, h, k, notchY, edge, color, rnd) {
+    const m = 2 * k, r = 8 * k, n = 11 * k, tooth = 9 * k;
+    const zig = (x0, x1, y, dir) => {
+      const steps = Math.max(2, Math.round(Math.abs(x1 - x0) / tooth)), dx = (x1 - x0) / steps;
+      for (let i = 1; i <= steps; i++) ctx.lineTo(x0 + dx * (i - .5), y + dir * 4.5 * k), ctx.lineTo(x0 + dx * i, y);
+    };
+    ctx.beginPath();
+    ctx.moveTo(m + r, m);
+    if (edge === 'zig') zig(m + r, w - m - r, m, 1); else ctx.lineTo(w - m - r, m);
+    ctx.arcTo(w - m, m, w - m, m + r, r);
+    ctx.lineTo(w - m, notchY - n);
+    ctx.arc(w - m, notchY, n, -Math.PI / 2, Math.PI / 2, true);
+    ctx.arcTo(w - m, h - m, w - m - r, h - m, r);
+    if (edge === 'zig') zig(w - m - r, m + r, h - m, -1); else ctx.lineTo(m + r, h - m);
+    ctx.arcTo(m, h - m, m, h - m - r, r);
+    ctx.lineTo(m, notchY + n);
+    ctx.arc(m, notchY, n, Math.PI / 2, -Math.PI / 2, true);
+    ctx.arcTo(m, m, m + r, m, r);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    for (let i = 0; i < w * h / 160; i++) {                          // paper tooth
+      ctx.fillStyle = `rgba(${i % 3 ? '90, 50, 30' : '255, 255, 255'}, ${rnd() * .07})`;
+      ctx.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.4, 1 + rnd() * 1.4);
+    }
+    ctx.restore();
+  }
+  function perforation(ctx, w, y, k, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = .55;
+    ctx.lineWidth = 1.4 * k;
+    ctx.setLineDash([2 * k, 5 * k]);
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(18 * k, y); ctx.lineTo(w - 18 * k, y); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMenu(ctx, w, h, L) {                              // gouache + ink vignettes all round the edge
+    const k = L.k, T = CARDS.menu, gap = 106 * k;
+    place(ctx, w, h, k, T.items, T.line);
+    for (let y = 124 * k, i = 0; y < h - 120 * k; y += gap, i++) {
+      const l = T.side[(2 * i) % T.side.length], r = T.side[(2 * i + 1) % T.side.length];
+      art(ctx, l, 36 * k, y, SIDE_W[l] * k, i % 2 ? 8 : -6, T.line);
+      art(ctx, r, w - 36 * k, y + gap / 2, SIDE_W[r] * k, i % 2 ? -10 : 6, T.line);
+    }
+  }
+
+  function drawLine(ctx, w, h, L) {                              // one colour of crayon for the whole set
+    place(ctx, w, h, L.k, CARDS.line.items, CARDS.line.line, CARDS.line.mono);
+  }
+
+  function drawCollage(ctx, w, h, L, rnd) {                      // flat cut-paper shapes with a riso grain
+    const k = L.k, s = ctx.getTransform().a, layer = offscreen(w * s, h * s), g = layer.getContext('2d');
+    g.setTransform(s, 0, 0, s, 0, 0);
+    const poly = (pts, color, cx, cy, rot) => {
+      g.save(); g.translate(cx * k, cy * k); g.rotate(rot * Math.PI / 180);
+      g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, x * k, y * k)); g.closePath();
+      g.fillStyle = color; g.fill(); g.restore();
+    };
+    const star = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 12 + rnd() * 3 : 30 + rnd() * 3; star.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    poly(star, C.pink, 372, 52, 8);
+    poly([[-26, -9], [27, -12], [25, 10], [-24, 12]], C.ochre, 196, h / k - 30, 6);
+    stipple(layer, .8);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(layer, 0, 0);
+    ctx.restore();
+    place(ctx, w, h, k, CARDS.collage.items);                    // silhouettes, one colour each
+  }
+
+  function drawText(ctx, op, x) {
+    ctx.font = op.font;
+    ctx.fillStyle = op.color;
+    if (!op.track) { ctx.textAlign = op.align; ctx.fillText(op.line, x, op.y); return; }
+    ctx.textAlign = 'left';
+    let cx = op.align === 'center' ? x - op.w / 2 : op.align === 'right' ? x - op.w : x;
+    for (const ch of op.line) { ctx.fillText(ch, cx, op.y); cx += ctx.measureText(ch).width + op.track; }
+  }
+  let paperWidth = 0, armedAt = 0;
+  const cardWidth = () => {                       // the stage's content box
+    const st = $('stage'), cs = getComputedStyle(st);
+    return Math.min(440, st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+  };
+  // draws eulogy e onto any canvas, cssW CSS pixels wide: the write-step preview and the paper phase both use it
+  function renderPaper(e, canvas, cssW) {
+    const P = PAPERS[e.paper], ctx = canvas.getContext('2d', { willReadFrequently: true });   // the burn reads pixels back
+    const L = layout(ctx, e, P, cssW);
+    const s = Math.min(window.devicePixelRatio || 1, Math.sqrt(PIXEL_BUDGET / (cssW * L.h)));
+    const W = Math.round(cssW * s), H = Math.round(L.h * s);
+    canvas.width = W; canvas.height = H;
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = L.h + 'px';
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    const rnd = seeded(paperSeed);
+    ticket(ctx, cssW, L.h, L.k, L.ruleY, P.edge, P.color, rnd);
+    P.decor(ctx, cssW, L.h, L, rnd);
+    perforation(ctx, cssW, L.ruleY, L.k, P.ink.rule);
+    ctx.textBaseline = 'alphabetic';
+    for (const op of L.ops) {
+      drawText(ctx, op, op.align === 'right' ? cssW - L.px : cssW / 2);
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    return { ctx, W, H, s, P };
+  }
+
+  function preparePaper() {
+    paperWidth = cardWidth();
+    const { ctx, W, H, s, P } = renderPaper(eulogy, paper, paperWidth);
+    paper.setAttribute('aria-label', `${eulogy.title}, on a ${P.label}. ${eulogy.text}`);
+    burn = { ctx, W, H, s, src: ctx.getImageData(0, 0, W, H), noise: noiseField(W, H, s) };
+  }
+
+  // ---------- value noise, computed once per paper ----------
+  function hash(x, y) {
+    let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  function vnoise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function noiseField(W, H, s) {
+    const n = new Float32Array(W * H);
+    const ox = Math.random() * 1000, oy = Math.random() * 1000;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let f = 1 / (110 * s), amp = .5, sum = 0;
+      for (let o = 0; o < 4; o++) { sum += amp * vnoise(x * f + ox, y * f + oy); f *= 2.3; amp *= .5; }
+      n[y * W + x] = sum / .9375;
+    }
+    return n;
+  }
+
+  // ---------- ignition ----------
+  function ignite(clientX, clientY) {
+    if (phase !== 'paper' || !burn || performance.now() < armedAt) return;
+    const B = BURNS[eulogy.burn], r = paper.getBoundingClientRect();
+    const { W, H, s, src, noise } = burn;
+    const ix = (clientX - r.left) / r.width * W, iy = (clientY - r.top) / r.height * H;
+    const t = new Float32Array(W * H), a = src.data;
+    let tMax = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (a[i * 4 + 3] === 0) { t[i] = Infinity; continue; }
+      const dx = (x - ix) / s, dy = (y - iy) / s, dist = Math.sqrt(dx * dx + dy * dy);
+      const v = dist + B.noiseAmount * (noise[i] - .5) * 2 * Math.min(1, dist / NOISE_RAMP);
+      t[i] = Math.max(0, v);
+      if (v > tMax) tMax = v;
+    }
+    Object.assign(burn, { B, ix, iy, t, tMax, out: new ImageData(new Uint8ClampedArray(a), W, H), front: new Int32Array(160), glow: [], done: false });
+    if (B.placeOnDrop) placeTool(clientX, clientY);
+    setPhase('burning');
+  }
+
+  const paperPoint = (x, y) => {
+    const r = paper.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  };
+  const igniteBottom = () => {
+    const r = paper.getBoundingClientRect();
+    if (BURNS[eulogy.burn].placeOnDrop) ignite(r.left + r.width / 2, Math.max(r.top + 30, Math.min(r.top + r.height / 2, innerHeight * .55)));
+    else ignite(r.left + r.width * .82, r.bottom - 12);
+  };
+
+  paper.addEventListener('click', (e) => ignite(e.clientX, e.clientY));
+
+  // ---------- the draggable tool ----------
+  let drag = null, offset = { x: 0, y: 0 };
+  const tipCenter = () => {
+    const h = tool.querySelector('.tip').getBoundingClientRect();
+    return { x: h.left + h.width / 2, y: h.top + h.height / 2 };
+  };
+  function moveTool(x, y) {
+    offset = { x, y };
+    tool.style.transform = x || y ? `translate(${x}px, ${y}px) rotate(var(--tilt))` : '';
+  }
+  function placeTool(x, y) {                       // fly the tool so its tip lands on (x, y)
+    const tip = tipCenter();
+    tool.classList.add('flying');
+    moveTool(offset.x + x - tip.x, offset.y + y - tip.y);
+  }
+  tool.addEventListener('pointerdown', (e) => {
+    if (phase !== 'paper') return;
+    e.preventDefault();
+    tool.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, moved: false };
+    tool.classList.remove('flying');
+    tool.classList.add('dragging');
+  });
+  tool.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 6) drag.moved = true;
+    moveTool(dx, dy);
+    if (!drag.moved || BURNS[eulogy.burn].placeOnDrop) return;
+    const tip = tipCenter();
+    if (paperPoint(tip.x, tip.y)) { drag = null; ignite(tip.x, tip.y); }
+  });
+  const endDrag = (e) => {
+    if (!drag) return;
+    const { moved } = drag, tip = tipCenter();
+    drag = null;
+    tool.classList.remove('dragging');
+    if (e.type === 'pointerup' && moved && BURNS[eulogy.burn].placeOnDrop && paperPoint(tip.x, tip.y)) return ignite(tip.x, tip.y);
+    moveTool(0, 0);
+    if (e.type === 'pointerup' && !moved) igniteBottom();
+  };
+  tool.addEventListener('pointerup', endDrag);
+  tool.addEventListener('pointercancel', endDrag);
+  tool.addEventListener('click', (e) => { if (e.detail === 0) igniteBottom(); });   // keyboard
+
+  // ---------- burn step: per-pixel front ----------
+  function stepBurn(now) {
+    const b = burn, B = b.B;
+    const p = Math.min(1, (now - b.start) / (B.durationS * 1000));
+    const ease = .3 * p + .7 * p * p * (3 - 2 * p);
+    const F = ease * (b.tMax + 1);
+    const o = b.out.data, src = b.src.data, t = b.t, noise = b.noise, front = b.front, K = front.length;
+    const [[gr0, gg0, gb0], [gr1, gg1, gb1]] = B.glow, [[cr0, cg0, cb0], [cr1, cg1, cb1]] = B.char, [sr, sg, sb] = B.scorch;
+    let n = 0;
+    for (let i = 0, len = t.length; i < len; i++) {
+      const d = F - t[i];
+      if (d < -SCORCH) continue;
+      const j = i << 2;
+      if (d >= 0) { o[j + 3] = 0; continue; }
+      const u = -d;
+      if (u > CHAR) {                                   // scorching: paper browns ahead of the fire
+        const q = 1 - (u - CHAR) / (SCORCH - CHAR), m = q * q * .85;
+        o[j] = src[j] + (sr - src[j]) * m;
+        o[j + 1] = src[j + 1] + (sg - src[j + 1]) * m;
+        o[j + 2] = src[j + 2] + (sb - src[j + 2]) * m;
+      } else if (u > GLOW) {                            // char
+        const q = (u - GLOW) / (CHAR - GLOW);
+        o[j] = cr0 + (cr1 - cr0) * q; o[j + 1] = cg0 + (cg1 - cg0) * q; o[j + 2] = cb0 + (cb1 - cb0) * q;
+      } else {                                          // glowing edge, hottest right at the front
+        const q = u / GLOW, f = .7 + .6 * noise[i];
+        o[j] = gr0 + (gr1 - gr0) * q; o[j + 1] = (gg0 + (gg1 - gg0) * q) * f; o[j + 2] = (gb0 + (gb1 - gb0) * q) * f;
+        if (n < K) front[n] = i; else { const r = (Math.random() * (n + 1)) | 0; if (r < K) front[r] = i; }
+        n++;
+      }
+    }
+    b.ctx.putImageData(b.out, 0, 0);
+    // emit from the front
+    const r = paper.getBoundingClientRect(), sx = r.width / b.W, sy = r.height / b.H;
+    const { kind, rate, colors, speed = [60, 170] } = B.emit;
+    b.glow.length = 0;
+    for (let i = 0, count = Math.min(n, K); i < count; i++) {
+      const idx = front[i], x = r.left + (idx % b.W) * sx, y = r.top + ((idx / b.W) | 0) * sy;
+      if (i < 26) b.glow.push(x, y);
+      const roll = Math.random();
+      if (roll < rate) {
+        const a = rand(0, Math.PI * 2), sp = rand(speed[0], speed[1]);
+        spawn(kind, x, y, { color: pick(colors), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(.4, 1) });
+      } else if (roll < rate + B.smokeRate) spawn('smoke', x, y);
+    }
+    if (p >= 1 && !b.done) { b.done = true; later(() => { $('stack').classList.add('gone'); later(() => setPhase('ashes'), 700); }, B.settleS * 1000); }
+  }
+
+  // effects driven by optional fields in the BURNS entry; a match sets none of them, so this does nothing
+  function detonate(B) {
+    const r = paper.getBoundingClientRect();
+    const x = r.left + burn.ix / burn.W * r.width, y = r.top + burn.iy / burn.H * r.height;
+    if (B.flash) restartAnimation($('flash'), 'boom', { '--x': x + 'px', '--y': y + 'px' });
+    if (B.shake) restartAnimation($('main'), 'shake');
+    if (B.shockwave) spawn('ring', x, y, { max: Math.hypot(innerWidth, innerHeight) * .75 });
+    for (let i = 0; i < (B.debris || 0); i++) {
+      const a = rand(0, Math.PI * 2), sp = rand(150, 650);
+      spawn('debris', x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 220 });
+    }
+    for (let i = 0; i < (B.smokeBurst || 0); i++) {
+      spawn('smoke', x + rand(-30, 30), y + rand(-30, 30), { vx: rand(-70, 70), vy: rand(-90, -10), size: rand(30, 60), life: rand(3, 5), alpha: .45 });
+    }
+    if (B.flash) boomSound();
+  }
+  function restartAnimation(el, cls, vars = {}) {
+    for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
+  }
+
+  // ---------- particles ----------
+  const particles = [];
+  const sprites = new Map();
+  function glowSprite(color) {                         // soft additive dot, cached per #rrggbb color
+    if (sprites.has(color)) return sprites.get(color);
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, color);
+    grad.addColorStop(.3, color + '80');
+    grad.addColorStop(1, color + '00');
+    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+    sprites.set(color, c);
+    return c;
+  }
+  const smokeSprite = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(105,96,90,.55)'); grad.addColorStop(1, 'rgba(80,74,70,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+    return c;
+  })();
+  const CONFETTI = ['#F3EE9E', '#E19BC2', '#EE4F3A', '#85AEDD', '#C9A43A', '#C5CFB0'];
+
+  const KINDS = {
+    ember: {
+      make: (o) => ({ vx: rand(-15, 15), vy: rand(-70, -25), life: rand(1, 2.6), size: rand(.8, 2.2), wob: rand(0, 6), color: o.color }),
+      update(p, dt) { p.vx += Math.sin(p.age * 3 + p.wob) * 30 * dt; p.vy -= 8 * dt; },
+      draw(p, k) {
+        fxc.globalCompositeOperation = 'source-over';
+        const g = 10 * p.size, s = p.size * 1.3;
+        if (k > .45) {
+          fxc.globalAlpha = (k - .45) * .8;
+          fxc.drawImage(glowSprite(p.color), p.x - g / 2, p.y - g / 2, g, g);
+        }
+        fxc.globalAlpha = Math.min(1, k * 2);
+        fxc.fillStyle = k > .55 ? p.color : '#2b221d';
+        fxc.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+      },
+    },
+    smoke: {
+      make: (o) => ({ vx: o.vx ?? rand(-6, 6), vy: o.vy ?? rand(-32, -16), life: o.life || rand(2, 3.6), size: o.size || rand(10, 18), alpha: o.alpha || .2 }),
+      update(p, dt) { p.size += 14 * dt; p.vx *= 1 - dt; p.vy *= 1 - .5 * dt; },
+      draw(p, k) {
+        fxc.globalCompositeOperation = 'source-over';
+        fxc.globalAlpha = Math.min(1, (1 - k) * 4) * k * p.alpha;
+        const g = p.size * 2;
+        fxc.drawImage(smokeSprite, p.x - g / 2, p.y - g / 2, g, g);
+      },
+    },
+    spark: {
+      make: (o) => ({ vx: o.vx, vy: o.vy, life: o.life || rand(1.2, 2.2), size: rand(1, 2.4), tw: rand(0, 6), color: o.color }),
+      update(p, dt) { p.vx *= 1 - 1.6 * dt; p.vy = p.vy * (1 - 1.6 * dt) + 40 * dt; },
+      draw(p, k) {
+        fxc.globalCompositeOperation = 'source-over';
+        const tw = .65 + .35 * Math.sin(p.age * 22 + p.tw), g = 9 * p.size, s = p.size * 1.2;
+        fxc.globalAlpha = k * tw * .3;
+        fxc.drawImage(glowSprite(p.color), p.x - g / 2, p.y - g / 2, g, g);
+        fxc.globalAlpha = k * tw;
+        fxc.fillStyle = p.color;
+        fxc.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+      },
+    },
+    ring: {                                            // shockwave
+      make: (o) => ({ vx: 0, vy: 0, life: .75, max: o.max }),
+      update() {},
+      draw(p, k) {
+        const e = 1 - (1 - p.age / p.life) ** 3;
+        fxc.globalCompositeOperation = 'source-over';
+        fxc.globalAlpha = k * .45;
+        fxc.strokeStyle = '#F3EE9E';
+        fxc.lineWidth = 2 + 16 * k;
+        fxc.beginPath(); fxc.arc(p.x, p.y, 10 + e * p.max, 0, Math.PI * 2); fxc.stroke();
+      },
+    },
+    confetti: {
+      make: (o) => ({ vx: o.vx ?? rand(-10, 10), vy: o.vy ?? rand(20, 50), life: o.life || rand(2.4, 3.8), size: rand(6, 11), rot: rand(0, 6), spin: rand(-8, 8), wob: rand(0, 6), color: o.color,
+        cut: [rand(.3, .6), rand(.15, .35), rand(.35, .6), rand(.2, .4)] }),   // an uneven scissor-cut quad
+      update(p, dt) {
+        p.vx = p.vx * (1 - 1.4 * dt) + Math.sin(p.age * 2.5 + p.wob) * 18 * dt;
+        p.vy = p.vy * (1 - 1.4 * dt) + 70 * dt;
+        p.rot += p.spin * dt;
+      },
+      draw(p, k) {
+        fxc.save();
+        fxc.translate(p.x, p.y); fxc.rotate(p.rot); fxc.scale(1, Math.cos(p.age * 6 + p.wob));
+        fxc.globalCompositeOperation = 'source-over';
+        fxc.globalAlpha = Math.min(1, k * 4);
+        fxc.fillStyle = p.color;
+        const [a, b, c, d] = p.cut, z = p.size;
+        fxc.beginPath(); fxc.moveTo(-z * a, -z * b); fxc.lineTo(z * c, -z * d); fxc.lineTo(z * a, z * b); fxc.lineTo(-z * c, z * d); fxc.closePath();
+        fxc.fill();
+        fxc.restore();
+      },
+    },
+    debris: {                                          // charred paper chunks with glowing edges
+      make: (o) => ({ vx: o.vx, vy: o.vy, life: rand(1.4, 2.6), size: rand(4, 13), rot: rand(0, 6), spin: rand(-12, 12) }),
+      update(p, dt) { p.vy += 620 * dt; p.vx *= 1 - .6 * dt; p.rot += p.spin * dt; },
+      draw(p, k) {
+        fxc.save();
+        fxc.translate(p.x, p.y); fxc.rotate(p.rot);
+        fxc.globalCompositeOperation = 'source-over';
+        fxc.globalAlpha = Math.min(1, k * 2);
+        fxc.fillStyle = '#21140c';
+        fxc.beginPath(); fxc.moveTo(-p.size / 2, -p.size / 3); fxc.lineTo(p.size / 2, -p.size / 2); fxc.lineTo(p.size / 3, p.size / 2); fxc.lineTo(-p.size / 2, p.size / 4); fxc.closePath();
+        fxc.fill();
+        fxc.globalCompositeOperation = 'lighter';
+        fxc.strokeStyle = `rgba(255, ${120 + 100 * k | 0}, 40, ${k})`;
+        fxc.lineWidth = 1.3;
+        fxc.stroke();
+        fxc.restore();
+      },
+    },
+  };
+
+  function spawn(kind, x, y, opts = {}) {
+    if (particles.length > 1000) return null;
+    const p = KINDS[kind].make(opts);
+    p.kind = kind; p.x = x; p.y = y; p.age = 0;
+    particles.push(p);
+    return p;
+  }
+
+  function fireworks(el, colors) {
+    const r = el.getBoundingClientRect();
+    const bursts = [[.5, .5, 0], [.15, .1, 450], [.85, .2, 800]];
+    for (const [bx, by, delay] of bursts) later(() => {
+      const cx = r.left + r.width * bx, cy = r.top + r.height * by;
+      for (let i = 0; i < 46; i++) {
+        const a = (i / 46) * Math.PI * 2 + rand(-.05, .05), sp = rand(120, 300);
+        spawn('confetti', cx, cy, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, color: colors[i % colors.length] });
+      }
+    }, delay);
+  }
+
+  function resizeFx() {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    fx.width = Math.round(innerWidth * d); fx.height = Math.round(innerHeight * d);
+    fxc.setTransform(d, 0, 0, d, 0, 0);
+  }
+  window.addEventListener('resize', () => {
+    resizeFx();
+    if (phase === 'paper' && burn && cardWidth() !== paperWidth) preparePaper();
+  });
+  resizeFx();
+
+  let last = performance.now(), ambient = 0;
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000);
+    last = now;
+    fxc.globalAlpha = 1;
+    fxc.globalCompositeOperation = 'source-over';
+    fxc.clearRect(0, 0, innerWidth, innerHeight);
+
+    if (phase === 'burning' && burn && !reducedMotion()) {
+      if (burn.start) {
+        stepBurn(now);
+        const B = burn.B, bloom = glowSprite(B.emit.colors[0]), size = B.bloom;
+        fxc.globalCompositeOperation = 'source-over';
+        fxc.globalAlpha = .07;
+        for (let i = 0; i < burn.glow.length; i += 2) fxc.drawImage(bloom, burn.glow[i] - size / 2, burn.glow[i + 1] - size / 2, size, size);
+      } else if (tool.classList.contains('lit')) {   // fuse sputtering
+        const s = tool.querySelector('.sparkle').getBoundingClientRect(), a = rand(0, Math.PI * 2), sp = rand(30, 110);
+        spawn('spark', s.left + s.width / 2, s.top + s.height / 2, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(.2, .5), color: pick(['#F3EE9E', '#ff8a1f']) });
+      }
+    }
+    if ((phase === 'intro' || phase === 'ashes') && !reducedMotion()) {
+      ambient += dt;
+      if (ambient > .8) {
+        ambient = 0;
+        spawn('confetti', rand(0, innerWidth), -10, { color: pick(CONFETTI), life: rand(14, 20) });
+      }
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i], K = KINDS[p.kind];
+      p.age += dt;
+      if (p.age >= p.life) { particles.splice(i, 1); continue; }
+      K.update(p, dt);
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      K.draw(p, 1 - p.age / p.life);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- sound: everything from filtered noise, only after a user gesture ----------
+  let audio = null, muted = false;
+  function initAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audio) {
+      const ctx = new AC(), master = ctx.createGain();
+      master.gain.value = muted ? 0 : 1;
+      master.connect(ctx.destination);
+      audio = { ctx, master };
+    }
+    audio.ctx.resume();
+  }
+  function noiseBuffer(secs, sample) {                   // buffer source filled by sample(timeSeconds)
+    const { ctx } = audio, rate = ctx.sampleRate;
+    const buf = ctx.createBuffer(1, Math.floor(secs * rate), rate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = sample(i / rate);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    return src;
+  }
+  function filtered(src, type, freq) {
+    const f = audio.ctx.createBiquadFilter();
+    f.type = type; f.frequency.value = freq;
+    return src.connect(f);
+  }
+  function crackle(B) {
+    if (!audio) return;
+    const { ctx, master } = audio, { pops, hiss, gain, highpass } = B.sound, secs = B.durationS + 1.5;
+    let pop = 0, popAmp = 0;
+    const src = noiseBuffer(secs, () => {
+      if (pop <= 0 && Math.random() < pops / ctx.sampleRate) { pop = rand(.002, .02) * ctx.sampleRate; popAmp = rand(.15, .7); }
+      let s = (Math.random() * 2 - 1) * hiss;
+      if (pop > 0) { s += (Math.random() * 2 - 1) * popAmp; popAmp *= .9965; pop--; }
+      return s;
+    });
+    const g = ctx.createGain(), t0 = ctx.currentTime, fadeIn = Math.min(1, B.durationS / 4);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + fadeIn);
+    g.gain.setValueAtTime(gain, t0 + secs - Math.min(2, secs / 2));
+    g.gain.linearRampToValueAtTime(0, t0 + secs);
+    filtered(src, 'highpass', highpass).connect(g).connect(master);
+    src.start();
+  }
+  function fuseHiss(secs) {
+    if (!audio) return;
+    const src = noiseBuffer(secs, () => (Math.random() * 2 - 1) * (Math.random() < .02 ? .9 : .25));
+    const g = audio.ctx.createGain();
+    g.gain.value = .12;
+    filtered(src, 'bandpass', 3800).connect(g).connect(audio.master);
+    src.start();
+  }
+  function boomSound() {
+    if (!audio) return;
+    const { ctx, master } = audio, t0 = ctx.currentTime;
+    const rumble = noiseBuffer(2.2, (t) => (Math.random() * 2 - 1) * Math.exp(-t * 2.6));
+    const lp = ctx.createBiquadFilter(), ng = ctx.createGain();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2600, t0);
+    lp.frequency.exponentialRampToValueAtTime(110, t0 + 1.6);
+    ng.gain.value = .7;
+    rumble.connect(lp).connect(ng).connect(master);
+    rumble.start();
+    const osc = ctx.createOscillator(), og = ctx.createGain();
+    osc.frequency.setValueAtTime(120, t0);
+    osc.frequency.exponentialRampToValueAtTime(28, t0 + .9);
+    og.gain.setValueAtTime(.8, t0);
+    og.gain.exponentialRampToValueAtTime(.001, t0 + 1.4);
+    osc.connect(og).connect(master);
+    osc.start(t0);
+    osc.stop(t0 + 1.5);
+  }
+  $('mute').addEventListener('click', () => {
+    muted = !muted;
+    $('mute').setAttribute('aria-pressed', String(muted));
+    $('mute').textContent = muted ? 'Sound off' : 'Sound on';
+    if (audio) audio.master.gain.value = muted ? 0 : 1;
+  });
+
+  // ---------- share the ritual, never the words ----------
+  $('share').addEventListener('click', async () => {
+    const url = location.origin + location.pathname;   // never a query string that could hold words
+    const msg = $('share-msg');
+    if (navigator.share) {
+      try { await navigator.share({ title: document.title, text: 'I wrote a eulogy for 2026 and burned it. Write yours before midnight:', url }); return; }
+      catch (err) { if (err.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); msg.textContent = 'Link copied'; }
+    catch { msg.textContent = 'Copy this link: ' + url; }
+  });
+})();
+</script>
+</body>
+</html>
