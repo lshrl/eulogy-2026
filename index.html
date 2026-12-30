@@ -731,7 +731,6 @@
 </main>
 
 <div class="stripes" aria-hidden="true">
-  <div class="scatter" data-scatter="stripes"></div>
 </div>
 <footer class="cheers">
   <div class="zig" aria-hidden="true"></div>
@@ -830,8 +829,6 @@
     for (const e of items) art(ctx, motifId(e), e.x < 0 ? w + e.x * k : e.x * k, e.fy != null ? h * e.fy : e.y < 0 ? h + e.y * k : e.y * k, e.w * k, e.r || 0, line, e.c || mono, e.flip);
   }
   const SCATTER = {
-    stripes: { wide: [{ img: 'cherries-sticker', x: '25%', y: '56%', w: 124, r: -8 }, { img: 'sunglasses-sticker', x: '70%', y: '64%', w: 200, r: 7 }],
-      narrow: [{ img: 'cherries-sticker', x: '22%', y: '52%', w: 86, r: -8 }, { img: 'sunglasses-sticker', x: '70%', y: '68%', w: 138, r: 7 }] },
     write: { wide: [{ m: 'tulips', x: '13%', y: '150px', w: 84, r: -8 }, { m: 'teacup', x: '87%', y: '180px', w: 110, r: 6 },
         { m: 'cheese', x: '10%', y: '560px', w: 100, r: -6 }, { m: 'grapes-pale', x: '67%', y: '185px', w: 220, r: 10 }, { m: 'matchbox', x: '12%', y: '940px', w: 96, r: -10 }],
       narrow: [{ m: 'cheese', x: '9%', y: '112px', w: 50, r: -10 }, { m: 'grapes-pale', x: '80%', y: '134px', w: 140, r: 10 }] },
