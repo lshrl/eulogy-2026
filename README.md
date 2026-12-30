@@ -4,6 +4,10 @@ A one-page New Year's Eve ritual: write a eulogy for the year, pick a paper, the
 
 **Live:** https://lshrl.github.io/eulogy-2026/
 
+## Where the idea came from
+
+My friend Jenny Lang wrote a eulogy for her year on New Year's Eve and set it on fire. This is the web version of that ritual.
+
 ## Style inspiration
 
 The look was inspired by these two, referenced for mood only. No artwork, text, or assets were copied.
