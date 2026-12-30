@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Eulogy for 2026</title>
-<meta name="claude:search" content="A playful New Year's Eve ritual page. You write a short eulogy for the year that is ending on a ticket-like paper card, then burn it on screen with a hand-drawn match, sparkler or bomb. Flat 2D poster style in cozy warm colours: brick red, periwinkle and butter-yellow fields, a tall condensed display face, scrolling marquee bands, oval pill tags, stripes and a zigzag seam, with grainy risograph fills and loose crayon and gouache drawings of champagne, cake, clementines, clocks and fireworks. The brick landing shows a huge butter 2026 under two raised glasses; the cards carry a horse trotting out and a ram arriving for the year ahead.">
+<meta name="claude:search" content="A playful New Year's Eve ritual page. You write a short eulogy for the year that is ending on a ticket-like paper card, then burn it on screen with a hand-drawn match, sparkler or bomb. Flat 2D poster style in cozy warm colours: brick red, periwinkle and butter-yellow fields, a tall condensed display face, scrolling marquee bands, oval pill tags, stripes and a zigzag seam, with grainy risograph fills and loose crayon and gouache drawings of champagne, cake, clementines, clocks and fireworks. The brick landing shows a huge butter 2026 under two grainy champagne glasses raised in a toast; the cards carry a horse trotting out and a ram arriving for the year ahead.">
 <meta name="description" content="Write a eulogy for 2026, then burn it. A small ritual for New Year's Eve.">
 <meta name="theme-color" content="#9B3B2A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400..600,0..100,0..1&family=Imbue:opsz,wght@10..100,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400..600,0..100,0..1&family=Imbue:opsz,wght@10..100,500&display=swap" rel="stylesheet">
 <style>
   :root {
     --brick: #9B3B2A;
@@ -25,6 +25,7 @@
     --display: "Imbue", "Times New Roman", serif;
     --sans: "Figtree", system-ui, sans-serif;
     --mono: "DM Mono", ui-monospace, Menlo, monospace;
+    --hand: "Cedarville Cursive", cursive;   /* the eulogy itself, box and paper alike */
     --serif: "Fraunces", Georgia, serif;   /* italic, with the soft + wonky axes on: the warm voice */
     --field: var(--brick);
     --fg: var(--butter);
@@ -74,6 +75,8 @@
   .marquee .track { display: inline-block; padding: 7px 0 6px; animation: slide 38s linear infinite; }
   .marquee span { font: 600 clamp(1rem, 2.6vw, 1.5rem)/1.1 var(--sans); text-transform: uppercase; letter-spacing: .02em; padding-right: .8em; }
   .marquee b { font-weight: 400; padding-right: .8em; }
+  /* drawn, not typed: U+263A turns into a colour emoji on iOS whatever the variation selector says */
+  .marquee b.smile { display: inline-block; width: .9em; height: .9em; padding: 0; margin-right: .8em; vertical-align: -.1em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8.4'/%3E%3Cpath d='M6.2 11.6 Q10 15.4 13.8 11.6'/%3E%3Cpath d='M7.3 7.4v1.3M12.7 7.4v1.3' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8.4'/%3E%3Cpath d='M6.2 11.6 Q10 15.4 13.8 11.6'/%3E%3Cpath d='M7.3 7.4v1.3M12.7 7.4v1.3' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat; }
   @keyframes slide { to { transform: translateX(-50%); } }
 
   .phase { display: none; padding: clamp(18px, 4vh, 40px) var(--side) 56px; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 1; }
@@ -122,8 +125,9 @@
   /* the first line is the way in */
   .cta { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: 58px; padding: 18px 26px 20px 28px; margin: 22px 0 22px; background: none; border: 0; border-radius: 26px; cursor: pointer; color: var(--butter); font: 500 clamp(1.8rem, 7.6vw, 3rem)/1 var(--display); white-space: nowrap; transform: rotate(-1.5deg); transition: transform .15s ease; }
   .cta::before, .cta::after { content: ""; position: absolute; z-index: -2; inset: 0; border-radius: 6px; transition: transform .15s ease; }
-  .cta::before { background: var(--tomato); transform: translate(-14px, -12px) rotate(-5deg); }
-  .cta::after { background: var(--ochre, #C9A43A); transform: translate(14px, -6px) rotate(4deg); }
+  /* the two cards under the face are tickets: a tomato admit-one with half-moon notches, an ochre raffle stub with pinked ends */
+  .cta::before { background: var(--tomato); transform: translate(-14px, -12px) rotate(-5deg); -webkit-mask: radial-gradient(circle 13px at 0 50%, #0000 calc(100% - .5px), #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 50%, #0000 calc(100% - .5px), #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 13px at 0 50%, #0000 calc(100% - .5px), #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 50%, #0000 calc(100% - .5px), #000) 100% 0 / 51% 100% no-repeat; }
+  .cta::after { background: var(--ochre, #C9A43A); border-radius: 0; transform: translate(14px, -6px) rotate(4deg); -webkit-mask: conic-gradient(from 45deg at left, #000 90deg, #0000 0) left / 8px 16px repeat-y, conic-gradient(from -135deg at right, #000 90deg, #0000 0) right / 8px 16px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 15px) 100% no-repeat; mask: conic-gradient(from 45deg at left, #000 90deg, #0000 0) left / 8px 16px repeat-y, conic-gradient(from -135deg at right, #000 90deg, #0000 0) right / 8px 16px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 15px) 100% no-repeat; }
   .cta .face { position: absolute; inset: 0; z-index: -1; background: var(--forest); border-radius: 26px; }
   .cta .arrow { width: clamp(28px, 5.4vw, 40px); flex: none; color: var(--butter); overflow: visible; transition: transform .15s ease; }
   .cta:hover, .cta:focus-visible { transform: rotate(-1.5deg) translateY(-2px); }
@@ -176,14 +180,16 @@
   #write h2 { font: 500 clamp(4.6rem, 22vw, 8rem)/.9 var(--display); color: var(--fg); margin: 22px 0 22px; }
   form { width: 100%; max-width: 560px; text-align: left; }
   .field { margin-bottom: 22px; }
+  .pad { position: relative; }
+  .pad-edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   textarea {
-    display: block; width: 100%; min-height: 120px; resize: vertical;
-    font: italic 400 1.18rem/1.55 var(--serif); color: var(--ink);
-    background: var(--cream); border: 1.5px solid var(--forest); border-radius: 14px;
-    padding: 16px 18px;
+    position: relative; z-index: 1; display: block; width: 100%; min-height: calc(4 * 2.2rem + 28px); resize: vertical;
+    font: 400 1.4rem/2.2rem var(--hand); color: #1E1B18;
+    background: transparent; border: 0; border-radius: 3px;
+    padding: 14px 22px;
   }
   textarea::placeholder { color: #6f6258; }
-  textarea:focus { outline: 2.5px solid var(--brick); outline-offset: 3px; }
+  textarea:focus { outline: 2.5px solid var(--fg); outline-offset: 5px; }   /* dark green on the blue field: brick there is under 3:1 */
   .count { text-align: right; font: .76rem var(--mono); margin-top: 6px; font-variant-numeric: tabular-nums; }
   #preview { display: block; width: 100% !important; height: auto !important; max-width: 420px; margin: 6px auto 8px; }
   .form-end { text-align: center; margin-top: 8px; }
@@ -199,7 +205,7 @@
   .mini { display: block; width: 100%; max-width: 104px; aspect-ratio: 4 / 3; border-radius: 6px; position: relative; transition: transform .2s ease;
     -webkit-mask: radial-gradient(circle at 0 55%, #0000 6px, #000 6.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 55%, #0000 6px, #000 6.5px) right / 51% 100% no-repeat;
     mask: radial-gradient(circle at 0 55%, #0000 6px, #000 6.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 55%, #0000 6px, #000 6.5px) right / 51% 100% no-repeat; }
-  .mini svg { position: absolute; }
+  .mini svg, .mini img { position: absolute; }
   .mini.menu { background: var(--cream); color: var(--brick); }
   .mini.line { background: #F2C4D8; color: var(--brick); }
   .mini.collage { background: var(--butter); color: var(--forest); }
@@ -223,6 +229,7 @@
   .stack::before { left: 7%; right: 3%; top: -16px; background: var(--ochre); transform: rotate(2.5deg); }
   .stack::after { left: 2%; right: 9%; top: -9px; background: var(--sage); transform: rotate(-2deg); }
   .stack.gone { opacity: 0; }
+  .stack.shedding::before, .stack.shedding::after { opacity: 0; transition: opacity 1.2s ease; }   /* a match takes only the top ticket */
   #paper { display: block; max-width: 100%; cursor: pointer; touch-action: manipulation; }
   body[data-phase="burning"] #paper { cursor: default; }
   body[data-phase="burning"] .paper-ui { visibility: hidden; }
@@ -303,7 +310,7 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* after every font shorthand, which would reset the axes */
-  .lede, .prompt, textarea { font-variation-settings: "SOFT" 100, "WONK" 1; }
+  .lede, .prompt { font-variation-settings: "SOFT" 100, "WONK" 1; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -346,23 +353,6 @@
       <feComposite in="d" in2="m" operator="in"/>
     </filter>
   </defs>
-  <symbol id="a-coupe" viewBox="0 0 100 110">
-    <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M18 34 C40 40 62 40 84 33 C80 54 64 60 50 60 C36 60 22 54 18 34Z"/></g>
-    <g class="crayon" stroke="#3A6BC9" stroke-width="3">
-      <path d="M14 32 C30 38 70 39 88 31"/><path d="M14 32 C20 25 80 24 88 31"/><path d="M15 33 C19 56 38 62 50 62 C64 62 83 55 87 32"/>
-      <path d="M50 62 C52 75 49 86 51 97"/><path d="M31 101 C40 96 61 95 70 100 C61 104 40 105 31 101"/>
-      <path d="M41 18 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M56 10 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M60 21 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/>
-    </g>
-  </symbol>
-  <symbol id="a-phat" viewBox="0 0 80 100">
-    <g class="gouache" fill="#F2A0C4" transform="translate(4 2)"><path d="M14 92 L40 14 L68 88 C50 97 30 98 14 92Z"/></g>
-    <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M40 1 C46 1 50 5 50 10 C50 16 46 20 40 20 C34 20 30 16 30 10 C30 5 34 1 40 1Z"/></g>
-    <g class="gouache" fill="#2D6A3E"><path d="M27 80 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M47 78 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M39 56 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0"/></g>
-    <g class="crayon" stroke="currentColor" stroke-width="2.2"><path d="M12 93 L40 13 L70 89 C50 99 30 100 12 93Z"/><path d="M22 66 C36 70 50 68 60 62"/><path d="M30 42 C38 45 46 44 52 40"/></g>
-  </symbol>
-  <symbol id="a-arrow" viewBox="0 0 60 30">
-    <g class="crayon" stroke="currentColor" stroke-width="3.2"><path d="M4 18 C18 12 34 20 50 14"/><path d="M40 5 C46 9 50 12 53 14 C48 17 44 21 41 25"/></g>
-  </symbol>
   <symbol id="a-toast" viewBox="0 0 240 200">
     <g transform="translate(80 178) rotate(15)">
       <g class="riso" fill="#E19BC2">
@@ -390,6 +380,17 @@
     </g>
     <g class="solid" fill="#F3EE9E"><path d="M120 6 C121 16 124 19 134 20 C124 21 121 24 120 34 C119 24 116 21 106 20 C116 19 119 16 120 6Z"/></g>
     <g class="line" stroke="#F3EE9E" stroke-width="2.6"><path d="M96 30 L88 20"/><path d="M144 30 L152 20"/><path d="M92 44 L80 42"/><path d="M148 44 L160 42"/></g>
+  </symbol>
+  <symbol id="a-coupe" viewBox="0 0 100 110">
+    <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M18 34 C40 40 62 40 84 33 C80 54 64 60 50 60 C36 60 22 54 18 34Z"/></g>
+    <g class="crayon" stroke="#3A6BC9" stroke-width="3">
+      <path d="M14 32 C30 38 70 39 88 31"/><path d="M14 32 C20 25 80 24 88 31"/><path d="M15 33 C19 56 38 62 50 62 C64 62 83 55 87 32"/>
+      <path d="M50 62 C52 75 49 86 51 97"/><path d="M31 101 C40 96 61 95 70 100 C61 104 40 105 31 101"/>
+      <path d="M41 18 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0"/><path d="M56 10 a2.4 2.4 0 1 0 4.8 0 a2.4 2.4 0 1 0 -4.8 0"/><path d="M60 21 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/>
+    </g>
+  </symbol>
+  <symbol id="a-arrow" viewBox="0 0 60 30">
+    <g class="crayon" stroke="currentColor" stroke-width="3.2"><path d="M4 18 C18 12 34 20 50 14"/><path d="M40 5 C46 9 50 12 53 14 C48 17 44 21 41 25"/></g>
   </symbol>
   <symbol id="a-star" viewBox="0 0 40 40">
     <g class="solid" fill="#F3EE9E"><path d="M20 1 C21 14 26 19 39 20 C26 21 21 26 20 39 C19 26 14 21 1 20 C14 19 19 14 20 1Z"/></g>
@@ -471,17 +472,6 @@
     <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M25 4 L25 34 C24 46 15 52 15 66 L15 128 C23 133 37 133 45 128 L45 66 C45 52 36 46 35 34 L35 4"/><path d="M20 92 C24 88 28 96 32 90 C34 87 38 90 40 92"/></g>
     <g class="crayon" stroke="#E5482F" stroke-width="1.8"><path d="M24 14 L36 18"/><path d="M24 22 L36 26"/></g>
   </symbol>
-  <symbol id="a-cheers" viewBox="0 0 170 120">
-    <g transform="translate(4 12) rotate(-14 50 60)">
-      <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M18 34 C40 40 62 40 84 33 C80 54 64 60 50 60 C36 60 22 54 18 34Z"/></g>
-      <g class="crayon" stroke="#E5482F" stroke-width="3"><path d="M14 32 C30 38 70 39 88 31"/><path d="M14 32 C20 25 80 24 88 31"/><path d="M15 33 C19 56 38 62 50 62 C64 62 83 55 87 32"/><path d="M50 62 C52 75 49 86 51 97"/><path d="M31 101 C40 96 61 95 70 100 C61 104 40 105 31 101"/></g>
-    </g>
-    <g transform="translate(66 12) rotate(14 50 60)">
-      <g class="gouache" fill="#F2B33D" transform="translate(3 2)"><path d="M18 34 C40 40 62 40 84 33 C80 54 64 60 50 60 C36 60 22 54 18 34Z"/></g>
-      <g class="crayon" stroke="#E5482F" stroke-width="3"><path d="M14 32 C30 38 70 39 88 31"/><path d="M14 32 C20 25 80 24 88 31"/><path d="M15 33 C19 56 38 62 50 62 C64 62 83 55 87 32"/><path d="M50 62 C52 75 49 86 51 97"/><path d="M31 101 C40 96 61 95 70 100 C61 104 40 105 31 101"/></g>
-    </g>
-    <g class="crayon" stroke="#3A6BC9" stroke-width="2.6"><path d="M85 22 L85 8"/><path d="M73 26 L65 16"/><path d="M97 26 L105 16"/></g>
-  </symbol>
   <symbol id="a-candlestick" viewBox="0 0 50 140">
     <g class="gouache" fill="#A9C9E4" transform="translate(2 2)"><path d="M18 40 L32 40 L32 100 L18 100Z"/></g>
     <g class="gouache" fill="#F08A24" transform="translate(2 1)"><path d="M25 8 C32 17 32 26 25 34 C18 26 18 17 25 8Z"/></g>
@@ -520,25 +510,6 @@
     <use href="#p-forgetmenot" transform="translate(18 28)"/><use href="#p-forgetmenot" transform="translate(30 18) scale(.8)"/>
     <use href="#p-forgetmenot" transform="translate(48 20)"/><use href="#p-forgetmenot" transform="translate(62 30) scale(.85)"/>
     <use href="#p-forgetmenot" transform="translate(77 38)"/><use href="#p-forgetmenot" transform="translate(38 36) scale(.7)"/>
-  </symbol>
-  <symbol id="a-bouquet" viewBox="0 0 130 164">
-    <g class="crayon" stroke="#2D6A3E" stroke-width="2.2"><path d="M64 120 C58 96 46 74 34 56"/><path d="M65 120 C66 96 66 72 66 48"/><path d="M66 120 C74 96 86 72 98 44"/><path d="M64 120 C60 90 56 60 52 30"/></g>
-    <g class="gouache" fill="#7FA35A"><path d="M60 98 C46 92 34 94 26 102 C38 108 50 106 60 98Z"/><path d="M70 96 C84 88 98 90 106 98 C94 104 82 104 70 96Z"/></g>
-    <use href="#p-tulip" fill="#E5482F" transform="translate(98 40) rotate(16) scale(1.1)"/>
-    <use href="#p-tulip" fill="#F2A0C4" transform="translate(52 26) rotate(-6) scale(1.05)"/>
-    <use href="#p-daffodil" transform="translate(32 54) rotate(-10) scale(.78)"/>
-    <use href="#p-ranunculus" transform="translate(70 56) scale(.74)"/>
-    <use href="#p-forgetmenot" transform="translate(18 34) scale(.9)"/><use href="#p-forgetmenot" transform="translate(110 70) scale(.9)"/><use href="#p-forgetmenot" transform="translate(86 20) scale(.75)"/>
-    <g class="gouache" fill="#F6EEDC" transform="translate(3 2)"><path d="M28 86 L104 84 L74 160 L58 160Z"/></g>
-    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M27 86 C52 82 80 82 105 84 L74 159 C68 161 62 161 57 159 Z"/><path d="M44 100 L60 150"/></g>
-    <g class="crayon" stroke="#E5482F" stroke-width="2.8"><path d="M64 122 C56 114 46 116 48 124 C50 130 60 126 64 122 C70 116 82 116 80 124 C78 130 68 126 64 122"/><path d="M62 124 C60 132 56 138 52 142"/><path d="M66 124 C70 132 74 138 78 142"/></g>
-  </symbol>
-  <symbol id="a-grapes" viewBox="0 0 84 96">
-    <g class="gouache" fill="#2D6A3E" transform="translate(2 1)"><path d="M44 22 C40 10 28 6 16 10 C20 20 32 25 44 22Z"/></g>
-    <g class="gouache" fill="#7B3B5C" transform="translate(2 2)"><path d="M9.6 36 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M41.6 36 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M57.6 40 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M33.6 50 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M49.6 53 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M41.6 66 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M33.6 79 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/></g>
-    <g class="gouache" fill="#B0638F" transform="translate(2 2)"><path d="M25.6 34 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M17.6 50 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/><path d="M25.6 64 a8.4 8.4 0 1 0 16.8 0 a8.4 8.4 0 1 0 -16.8 0"/></g>
-    <g class="crayon" stroke="#F2A0C4" stroke-width="1.8"><path d="M14 34 C14.6 31.6 16.4 30.6 18.4 30.4"/><path d="M46 34 C46.6 31.6 48.4 30.6 50.4 30.4"/><path d="M22 48 C22.6 45.6 24.4 44.6 26.4 44.4"/><path d="M54 51 C54.6 48.6 56.4 47.6 58.4 47.4"/><path d="M46 64 C46.6 61.6 48.4 60.6 50.4 60.4"/></g>
-    <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M26 35 C27 41 37 44 42 37"/><path d="M58 41 C59 47 69 50 74 43"/><path d="M34 51 C35 57 45 60 50 53"/><path d="M26 65 C27 71 37 74 42 67"/><path d="M34 80 C35 86 45 89 50 82"/><path d="M42 27 C42 18 44 11 47 5"/><path d="M45 12 C53 6 62 10 60 17 C58 22 52 20 54 15"/><path d="M44 22 C40 11 28 7 17 10 C21 19 32 24 44 22"/></g>
   </symbol>
   <symbol id="a-grapes-pale" viewBox="0 0 84 96">
     <g class="gouache" fill="#C5CFB0" transform="translate(2 1)"><path d="M44 22 C40 10 28 6 16 10 C20 20 32 25 44 22Z"/></g>
@@ -610,12 +581,6 @@
     <g class="gouache" fill="#D3262B" transform="translate(3 2)"><path d="M10 8 L70 8 L72 92 L8 92Z"/></g>
     <g class="gouache" fill="#F2B33D"><path d="M30 50 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0"/><path d="M14 80 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/><path d="M62 80 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/><path d="M38 84 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0"/></g>
     <g class="crayon" stroke="currentColor" stroke-width="2"><path d="M10 8 L70 8 L72 92 L8 92Z"/><path d="M10 8 L40 38 L70 8"/><path d="M36 46 L44 46 L44 54 L36 54Z"/></g>
-  </symbol>
-  <symbol id="a-cocktail" viewBox="0 0 80 110">
-    <g class="gouache" fill="#F2A0C4" transform="translate(2 2)"><path d="M14 26 L66 26 L40 52Z"/></g>
-    <g class="crayon" stroke="#2D6A3E" stroke-width="2.6"><path d="M6 20 L74 20 L40 58Z"/><path d="M40 58 L40 96"/><path d="M22 100 C32 95 48 95 58 100"/></g>
-    <g class="gouache" fill="#D3262B"><path d="M50 18 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/></g>
-    <g class="crayon" stroke="currentColor" stroke-width="1.8"><path d="M57 12 C59 6 64 2 70 2"/></g>
   </symbol>
   <!-- burn tools: picker icons (24 box) and the draggable tool's look, same hand as the other drawings -->
   <symbol id="i-match" viewBox="0 0 24 24">
@@ -694,7 +659,7 @@
     <div class="lede">
       <button class="cta" id="begin" type="button"><span class="face" aria-hidden="true"></span>write this year a eulogy.<svg class="arrow" aria-hidden="true" focusable="false" viewBox="0 0 60 30"><use href="#a-arrow"/></svg></button>
       <p>what you will remember, what you will leave behind.</p>
-      <p>i promise it will be safe with me.</p>
+      <p>i promise it will be safe with me..</p>
     </div>
   </section>
 
@@ -705,8 +670,11 @@
     <form id="form" action="javascript:void 0" novalidate>
       <div class="field">
         <label for="f-text" class="sr-only">Your eulogy for 2026</label>
-        <textarea id="f-text" name="text" rows="5" maxlength="1200" aria-describedby="count"
-          placeholder="i'll remember…&#10;i'm leaving behind…"></textarea>
+        <div class="pad">
+          <svg class="pad-edge" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><filter id="pad-wobble"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><rect x="1" y="1.5" width="98" height="97" rx="3" fill="#FAF6EE" stroke="#1E1B18" stroke-width="1.1" vector-effect="non-scaling-stroke" filter="url(#pad-wobble)"/></svg>
+          <textarea id="f-text" name="text" rows="5" maxlength="1200" aria-describedby="count"
+            placeholder="i'll remember…&#10;i'm leaving behind…"></textarea>
+        </div>
         <p class="count" id="count">0 / 1200</p>
       </div>
       <fieldset class="choices">
@@ -716,7 +684,7 @@
             <i class="mini menu" aria-hidden="true"><svg viewBox="0 0 100 80" style="width:30%;left:6%;top:10%"><use href="#a-clock"/></svg><svg viewBox="0 0 50 140" style="width:13%;right:10%;bottom:8%"><use href="#a-candlestick"/></svg></i>
             <b class="label">Menu card</b></span></label>
           <label class="chip"><input type="radio" name="paper" value="line"><span>
-            <i class="mini line" aria-hidden="true"><svg viewBox="0 0 130 164" style="width:34%;left:33%;top:4%"><use href="#a-bouquet"/></svg></i>
+            <i class="mini line" aria-hidden="true"><img src="assets/doodles/wheatbowl.webp" alt="" style="width:30%;left:35%;top:5%"></i>
             <b class="label">Line drawing</b></span></label>
           <label class="chip"><input type="radio" name="paper" value="collage"><span>
             <i class="mini collage" aria-hidden="true"><svg viewBox="0 0 120 90" style="width:34%;left:8%;top:12%"><use href="#a-clementines"/></svg><svg viewBox="0 0 40 40" style="width:24%;right:12%;top:14%;color:var(--brick)"><use href="#a-star"/></svg></i>
@@ -773,8 +741,8 @@
 <footer class="cheers">
   <div class="zig" aria-hidden="true"></div>
   <div class="marquee" aria-hidden="true"><div class="track">
-    <span>Happy new year</span><b>☺</b><span>Bonne année</span><b>☺</b><span>Feliz año nuevo</span><b>☺</b><span>新年快乐</span><b>☺</b><span>Akemashite omedetō</span><b>☺</b><span>Prosit Neujahr</span><b>☺</b><span>Godt nytt år</span><b>☺</b>
-    <span>Happy new year</span><b>☺</b><span>Bonne année</span><b>☺</b><span>Feliz año nuevo</span><b>☺</b><span>新年快乐</span><b>☺</b><span>Akemashite omedetō</span><b>☺</b><span>Prosit Neujahr</span><b>☺</b><span>Godt nytt år</span><b>☺</b>
+    <span>Happy new year</span><b class="smile"></b><span>Bonne année</span><b class="smile"></b><span>Feliz año nuevo</span><b class="smile"></b><span>新年快乐</span><b class="smile"></b><span>Akemashite omedetō</span><b class="smile"></b><span>Prosit Neujahr</span><b class="smile"></b><span>Godt nytt år</span><b class="smile"></b>
+    <span>Happy new year</span><b class="smile"></b><span>Bonne année</span><b class="smile"></b><span>Feliz año nuevo</span><b class="smile"></b><span>新年快乐</span><b class="smile"></b><span>Akemashite omedetō</span><b class="smile"></b><span>Prosit Neujahr</span><b class="smile"></b><span>Godt nytt år</span><b class="smile"></b>
   </div></div>
   <p class="rule-row"><span>est. 2026</span><i></i><span>burn after reading</span></p>
 </footer>
@@ -805,28 +773,28 @@
   // ---------- papers: how the eulogy looks ----------
   const face = (family) => (w) => (s) => `${w} ${s}px ${family}`;
   const display = face('Imbue, "Times New Roman", serif'), sans = face('Figtree, system-ui, sans-serif');
-  const mono = face('"DM Mono", ui-monospace, monospace');
+  const mono = face('"DM Mono", ui-monospace, monospace'), hand = face('"Cedarville Cursive", cursive');
   const C = { brick: '#9B3B2A', peri: '#85AEDD', butter: '#F3EE9E', pink: '#E19BC2', tomato: '#EE4F3A', ochre: '#C9A43A', forest: '#0F4A2B', ink: '#2A1A14' };
   // measured on a 420px-wide card. pad: [sides, top, bottom]. type: [font, size, line height, { upper, track }]
   const PAPERS = {
     menu: {
       label: 'menu card', color: '#F6EEDC', edge: 'zig', pad: [72, 80, 92],
       type: { kicker: [sans(700), 12, 18, { upper: true, track: 3 }], title: [display(500), 104, 90],
-        body: [sans(500), 18, 26] },
+        body: [hand(400), 21, 32] },
       ink: { kicker: C.brick, title: C.brick, body: C.ink, rule: C.brick },
       decor: drawMenu,
     },
     line: {
       label: 'line drawing', color: '#F2C4D8', pad: [40, 78, 180],
       type: { kicker: [mono(500), 12.5, 18, { upper: true, track: 2.5 }], title: [display(500), 104, 90],
-        body: [mono(400), 15.5, 25] },
+        body: [hand(400), 21, 32] },
       ink: { kicker: C.brick, title: C.brick, body: '#7A2618', rule: C.brick },
       decor: drawLine,
     },
     collage: {
       label: 'cut paper', color: C.butter, pad: [46, 96, 104],
       type: { kicker: [sans(700), 12, 18, { upper: true, track: 3 }], title: [display(500), 104, 90],
-        body: [sans(500), 18, 26] },
+        body: [hand(400), 21, 32] },
       ink: { kicker: C.forest, title: C.forest, body: C.forest, rule: C.forest },
       decor: drawCollage,
     },
@@ -834,46 +802,46 @@
 
   // ---------- motif placement: data, not drawing code ----------
   // entry: { m: motif, pose, x, y, w, r, flip, c }. pose picks a variant drawing (a-horse-gallop); c paints it in one colour.
+  // { d: name, ... } places one of the user's doodles instead (assets/doodles/name.webp), drawn as is.
   // On cards x, y, w are in 420-wide card units, x < 0 counts from the right edge and y < 0 from the bottom.
   // On pages x, y are CSS lengths within the section and w is px (scaled down on phones).
-  const motifId = (e) => e.m + (e.pose ? '-' + e.pose : '');
-  // each paper owns its drawings: menu = the table (glasses, clock, cake, cheese, tea), line = one tomato crayon
-  // (flowers, hat, firework, matches), collage = cut paper (clementines, cocktail, lucky envelope, stars).
-  // Only the horse and ram appear on all three, each time in a different pose.
+  const motifId = (e) => e.d ? 'doodle/' + e.d : e.m + (e.pose ? '-' + e.pose : '');
+  // each paper owns its drawings: menu = the table (chair, teapot, cherries, clock, cake, cheese), line = three things only
+  // (ram, horse, wheat bowl), collage = cut paper (clementines, glass and bottle, strawberries, pomegranates, envelope, stars).
+  // Each doodle sits on one paper. Only the horse and ram appear on all three, each time in a different pose.
   const CARDS = {
     menu: { line: C.brick, items: [
-      { m: 'cheers', x: 50, y: 42, w: 64, r: -6 }, { m: 'clock', x: -42, y: 46, w: 50, r: 8 },
+      { d: 'chair', x: 50, y: 60, w: 48, r: -6 }, { m: 'clock', x: -42, y: 46, w: 50, r: 8 },
       { m: 'horse', x: 56, y: -50, w: 86, r: -3 },
       { m: 'ram', pose: 'party', x: -52, y: -50, w: 76, r: 3, flip: true },
-    ], side: ['candlestick', 'teacup', 'cheese', 'cakeslice', 'grapes'] },
+    ], side: ['candlestick', 'doodle/teapot', 'cheese', 'cakeslice', 'doodle/cherries'] },
     line: { line: C.tomato, mono: C.tomato, items: [
-      { m: 'firework', x: 40, y: 40, w: 46 }, { m: 'phat', x: 120, y: 34, w: 26, r: 10 },
       { m: 'ram', pose: 'hop', x: -54, y: 42, w: 70, r: 6, flip: true },
       { m: 'horse', pose: 'back', x: 68, y: -62, w: 108, r: -2 },
-      { m: 'matchbox', x: 182, y: -64, w: 40, r: 6 }, { m: 'tulips', x: 176, y: -26, w: 30, r: -4 },
-      { m: 'bouquet', x: -92, y: -82, w: 92, r: 4 },
+      { d: 'wheatbowl', x: -80, y: -76, w: 64, r: 4 },
     ] },
     collage: { items: [
-      { m: 'clementines', x: 50, y: 52, w: 56, r: -8, c: C.tomato }, { m: 'cocktail', x: 300, y: 42, w: 30, r: 14, c: C.peri },
+      { m: 'clementines', x: 50, y: 52, w: 56, r: -8, c: C.tomato }, { d: 'glassbottle', x: 304, y: 52, w: 46, r: 8 },
+      { d: 'pomegranates', x: 178, y: 48, w: 62, r: 6 }, { d: 'strawberries', x: 138, y: -40, w: 42, r: -8 },
       { m: 'horse', pose: 'gallop', x: 64, y: -54, w: 98, r: -4, c: C.tomato, flip: true },
       { m: 'envelope', x: 262, y: -46, w: 24, r: 10, c: C.forest },
       { m: 'ram', pose: 'up', x: -54, y: -52, w: 76, r: 2, c: C.peri },
     ] },
   };
-  const SIDE_W = { candlestick: 22, teacup: 50, cheese: 46, cakeslice: 50, grapes: 38 };
+  const SIDE_W = { candlestick: 22, 'doodle/teapot': 58, cheese: 46, cakeslice: 50, 'doodle/cherries': 42 };
   function place(ctx, w, h, k, items, line, mono) {
     for (const e of items) art(ctx, motifId(e), e.x < 0 ? w + e.x * k : e.x * k, e.y < 0 ? h + e.y * k : e.y * k, e.w * k, e.r || 0, line, e.c || mono, e.flip);
   }
   const SCATTER = {
-    stripes: { wide: [{ m: 'bouquet', x: '25%', y: '58%', w: 120, r: -6 }, { m: 'cheers', x: '70%', y: '70%', w: 150, r: -6 }],
-      narrow: [{ m: 'bouquet', x: '22%', y: '56%', w: 84, r: -6 }, { m: 'cheers', x: '76%', y: '74%', w: 110, r: -6 }] },
+    stripes: { wide: [{ img: 'cherries-sticker', x: '25%', y: '56%', w: 124, r: -8 }, { img: 'sunglasses-sticker', x: '70%', y: '64%', w: 200, r: 7 }],
+      narrow: [{ img: 'cherries-sticker', x: '22%', y: '52%', w: 86, r: -8 }, { img: 'sunglasses-sticker', x: '70%', y: '68%', w: 138, r: 7 }] },
     write: { wide: [{ m: 'tulips', x: '13%', y: '150px', w: 84, r: -8 }, { m: 'teacup', x: '87%', y: '180px', w: 110, r: 6 },
         { m: 'cheese', x: '10%', y: '560px', w: 100, r: -6 }, { m: 'grapes-pale', x: '67%', y: '185px', w: 220, r: 10 }, { m: 'matchbox', x: '12%', y: '940px', w: 96, r: -10 }],
       narrow: [{ m: 'cheese', x: '9%', y: '112px', w: 50, r: -10 }, { m: 'grapes-pale', x: '80%', y: '134px', w: 140, r: 10 }] },
-    ashes: { wide: [{ m: 'firework', x: '14%', y: '18%', w: 110 }, { m: 'firework', x: '88%', y: '12%', w: 80 }, { m: 'cheers', x: '87%', y: '56%', w: 150, r: 6 },
-        { m: 'bouquet', x: '11%', y: '50%', w: 110, r: -8 }, { m: 'streamers', x: '19%', y: '86%', w: 120 }, { m: 'daffodils', x: '84%', y: '84%', w: 80, r: 8 },
+    ashes: { wide: [{ m: 'firework', x: '14%', y: '18%', w: 110 }, { m: 'firework', x: '88%', y: '12%', w: 80 }, { img: 'glassbottle-sticker', x: '87%', y: '56%', w: 96, r: 6 },
+        { img: 'cherries-sticker', x: '11%', y: '50%', w: 96, r: -8 }, { m: 'streamers', x: '19%', y: '86%', w: 120 }, { m: 'daffodils', x: '84%', y: '84%', w: 80, r: 8 },
         { m: 'horse', pose: 'gallop', x: '6%', y: '96%', w: 90 }, { word: 'hello', x: '24%', y: '34%', w: 40, r: -8, c: C.pink }, { word: 'again', x: '76%', y: '32%', w: 40, r: 6, c: C.butter }],
-      narrow: [{ m: 'firework', x: '12%', y: '5%', w: 58 }, { m: 'cheers', x: '86%', y: '5%', w: 80, r: 6 }, { m: 'streamers', x: '14%', y: '64%', w: 70 }, { m: 'ranunculus', x: '89%', y: '68%', w: 46, r: 10 }] },
+      narrow: [{ m: 'firework', x: '12%', y: '5%', w: 58 }, { img: 'glassbottle-sticker', x: '86%', y: '7%', w: 50, r: 6 }, { m: 'streamers', x: '14%', y: '64%', w: 70 }, { m: 'ranunculus', x: '89%', y: '68%', w: 46, r: 10 }] },
   };
   // page scatters are built once from the table; every drawing is a <use> of the shared library
   const SVGNS = 'http://www.w3.org/2000/svg';
@@ -881,6 +849,7 @@
     for (const [size, items] of Object.entries(SCATTER[layer.dataset.scatter])) for (const e of items) {
       let el;
       if (e.word) { el = document.createElement('span'); el.className = `word ${size}`; el.textContent = e.word; el.style.color = e.c; }
+      else if (e.img) { el = new Image(); el.className = `art ${size}`; el.alt = ''; el.decoding = 'async'; el.src = `assets/doodles/${e.img}.webp`; }
       else {
         el = document.createElementNS(SVGNS, 'svg');
         el.setAttribute('class', `art ${size}`);
@@ -896,6 +865,7 @@
 
   // ---------- burns: same per-pixel engine, different data ----------
   // optional effect fields (only the bomb sets them): placeOnDrop, fuseS, flash, shake, shockwave, debris, smokeBurst
+  // fromEdges (match): the fire closes in from every edge instead of spreading from the touch; shrink: final scale as it goes
   const BURNS = {
     match: {
       label: 'match', art: ['a-match', '0 0 56 150'], prompt: 'strike the match, make a wish',
@@ -903,6 +873,7 @@
       glow: [[255, 215, 120], [255, 65, 15]], char: [[26, 15, 9], [88, 47, 21]], scorch: [92, 52, 22],
       emit: { kind: 'ember', rate: .045, colors: ['#ffb627', '#e8501a'] }, smokeRate: .004,
       sound: { pops: 38, hiss: .035, gain: .32, highpass: 700 },
+      fromEdges: true, shrink: .15,
     },
     sparkler: {
       label: 'sparkler', art: ['a-sparkler', '0 0 56 150'], prompt: 'a little sparkle for the new year',
@@ -925,10 +896,21 @@
   let phase = 'intro';
   // canvas text needs the web fonts loaded before the paper is drawn; give up after 2.5s (offline)
   const fontsReady = Promise.race([
-    document.fonts ? Promise.all(['500 90px Imbue', '500 18px Figtree', '700 12px Figtree', '400 15px "DM Mono"', '500 12px "DM Mono"']
+    document.fonts ? Promise.all(['500 90px Imbue', '500 18px Figtree', '700 12px Figtree', '400 15px "DM Mono"', '500 12px "DM Mono"', '400 21px "Cedarville Cursive"']
       .map((f) => document.fonts.load(f))).catch(() => {}) : Promise.resolve(),
     new Promise((r) => setTimeout(r, 2500)),
   ]);
+  // the user's own colored-pencil doodles. Same-origin files, so the burn can still read the paper's pixels back.
+  const doodles = new Map();
+  const doodlesReady = Promise.race([
+    Promise.all(['teapot', 'cherries', 'chair', 'wheatbowl', 'glassbottle', 'strawberries', 'pomegranates'].map((name) => {
+      const img = new Image();
+      img.src = `assets/doodles/${name}.webp`;
+      return img.decode().then(() => doodles.set(name, img), () => {});
+    })),
+    new Promise((r) => setTimeout(r, 4000)),
+  ]);
+  const ready = Promise.all([fontsReady, doodlesReady]);   // paint the paper only once its type and drawings are in
   let eulogy = null;     // { title, text, paper, burn }
   let burn = null;       // pixels + noise for the rendered paper; the fire front once lit
   let timers = [];
@@ -939,16 +921,17 @@
     intro() {},
     write() {
       $('write-msg').textContent = '';
-      fontsReady.then(updatePreview);
+      ready.then(updatePreview);
     },
     paper() {
       tool.classList.remove('spent', 'dragging', 'flying', 'lit');
       moveTool(0, 0);
       paper.classList.remove('fading');
-      $('stack').classList.remove('gone');
+      paper.style.transform = paper.style.opacity = '';
+      $('stack').classList.remove('gone', 'shedding');
       chooseBurn(eulogy.burn);
       armedAt = performance.now() + 600;      // a double-click on "Finish" must not ignite
-      fontsReady.then(() => { if (phase === 'paper') preparePaper(); });
+      ready.then(() => { if (phase === 'paper') preparePaper(); });
     },
     burning() {
       const B = burn.B;
@@ -960,6 +943,7 @@
       }
       const light = () => {
         tool.classList.add('spent');
+        if (B.shrink) $('stack').classList.add('shedding');
         detonate(B);
         crackle(B);
         burn.start = performance.now();
@@ -1168,11 +1152,15 @@
   }
   // place a drawing w CSS px wide, centred on (x, y), turned by rot degrees, optionally mirrored
   function art(ctx, id, x, y, w, rot, lineColor, mono, flip) {
-    const s = ctx.getTransform().a, sprite = artSprite(id, w * s, lineColor, mono), h = sprite.height / s;
+    const img = id.startsWith('doodle/') ? doodles.get(id.slice(7)) : null;
+    if (img === undefined) return 0;
+    const s = ctx.getTransform().a, sprite = img || artSprite(id, w * s, lineColor, mono);
+    const h = img ? w * img.naturalHeight / img.naturalWidth : sprite.height / s;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot * Math.PI / 180);
     if (flip) ctx.scale(-1, 1);
+    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(sprite, -w / 2, -h / 2, w, h);
     ctx.restore();
     return h;
@@ -1323,19 +1311,37 @@
     const B = BURNS[eulogy.burn], r = paper.getBoundingClientRect();
     const { W, H, s, src, noise } = burn;
     const ix = (clientX - r.left) / r.width * W, iy = (clientY - r.top) / r.height * H;
-    const t = new Float32Array(W * H), a = src.data;
+    const t = new Float32Array(W * H), a = src.data, edge = B.fromEdges && edgeDistance(a, W, H);
     let tMax = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x;
       if (a[i * 4 + 3] === 0) { t[i] = Infinity; continue; }
-      const dx = (x - ix) / s, dy = (y - iy) / s, dist = Math.sqrt(dx * dx + dy * dy);
+      const dx = (x - ix) / s, dy = (y - iy) / s, dist = edge ? edge[i] / s : Math.sqrt(dx * dx + dy * dy);
       const v = dist + B.noiseAmount * (noise[i] - .5) * 2 * Math.min(1, dist / NOISE_RAMP);
       t[i] = Math.max(0, v);
       if (v > tMax) tMax = v;
     }
-    Object.assign(burn, { B, ix, iy, t, tMax, out: new ImageData(new Uint8ClampedArray(a), W, H), front: new Int32Array(160), glow: [], done: false });
+    Object.assign(burn, { B, ix, iy, t, tMax, out: new ImageData(new Uint8ClampedArray(a), W, H), front: new Int32Array(160), glow: [], done: false,
+      turn: rand(4, 7) * (Math.random() < .5 ? -1 : 1), drift: rand(-16, 16) });
     if (B.placeOnDrop) placeTool(clientX, clientY);
     setPhase('burning');
+  }
+  // chamfer distance, in canvas px, from each pixel to the nearest transparent one (the ticket's edge, notches and teeth)
+  function edgeDistance(a, W, H) {
+    const d = new Float32Array(W * H), D = Math.SQRT2;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      d[i] = a[i * 4 + 3] === 0 ? 0 : Math.min(x, y, W - 1 - x, H - 1 - y) + 1;
+    }
+    for (let y = 1; y < H; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      d[i] = Math.min(d[i], d[i - 1] + 1, d[i - W] + 1, d[i - W - 1] + D, d[i - W + 1] + D);
+    }
+    for (let y = H - 2; y >= 0; y--) for (let x = W - 2; x >= 1; x--) {
+      const i = y * W + x;
+      d[i] = Math.min(d[i], d[i + 1] + 1, d[i + W] + 1, d[i + W + 1] + D, d[i + W - 1] + D);
+    }
+    return d;
   }
 
   const paperPoint = (x, y) => {
@@ -1399,7 +1405,8 @@
   function stepBurn(now) {
     const b = burn, B = b.B;
     const p = Math.min(1, (now - b.start) / (B.durationS * 1000));
-    const ease = .3 * p + .7 * p * p * (3 - 2 * p);
+    // from the edges the paper loses area with the square of the front, so 1 - sqrt(1 - p) burns its area away evenly
+    const ease = B.fromEdges ? 1 - Math.sqrt(1 - p) : .3 * p + .7 * p * p * (3 - 2 * p);
     const F = ease * (b.tMax + 1);
     const o = b.out.data, src = b.src.data, t = b.t, noise = b.noise, front = b.front, K = front.length;
     const [[gr0, gg0, gb0], [gr1, gg1, gb1]] = B.glow, [[cr0, cg0, cb0], [cr1, cg1, cb1]] = B.char, [sr, sg, sb] = B.scorch;
@@ -1426,12 +1433,28 @@
       }
     }
     b.ctx.putImageData(b.out, 0, 0);
-    // emit from the front
+    // shrink: flat, about the centre, most of it in the second half, a little drift and turn as it gets small
     const r = paper.getBoundingClientRect(), sx = r.width / b.W, sy = r.height / b.H;
+    let at = (idx) => [r.left + (idx % b.W) * sx, r.top + ((idx / b.W) | 0) * sy];
+    if (B.shrink) {
+      const e = p ** 1.8, sc = 1 - (1 - B.shrink) * e, turn = b.turn * e, cos = Math.cos(turn * Math.PI / 180), sin = Math.sin(turn * Math.PI / 180);
+      paper.style.transform = `translate(${b.drift * e}px, ${-26 * e}px) rotate(${turn}deg) scale(${sc})`;
+      paper.style.opacity = Math.min(1, (1 - p) / .14);
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2, w0 = paper.offsetWidth * sc, h0 = paper.offsetHeight * sc;
+      at = (idx) => {
+        const lx = ((idx % b.W) / b.W - .5) * w0, ly = (((idx / b.W) | 0) / b.H - .5) * h0;
+        return [cx + lx * cos - ly * sin, cy + lx * sin + ly * cos];
+      };
+      if (p >= 1 && !b.done) {                          // where it vanished: a small puff and a few flecks of ash
+        for (let i = 0; i < 14; i++) spawn('smoke', cx + rand(-14, 14), cy + rand(-10, 10), { vx: rand(-30, 30), vy: rand(-46, -12), size: rand(12, 24), life: rand(2.2, 3.4), alpha: .32 });
+        for (let i = 0; i < 18; i++) spawn('ember', cx + rand(-18, 18), cy + rand(-12, 12), { color: '#b9aea4' });
+      }
+    }
+    // emit from the front
     const { kind, rate, colors, speed = [60, 170] } = B.emit;
     b.glow.length = 0;
     for (let i = 0, count = Math.min(n, K); i < count; i++) {
-      const idx = front[i], x = r.left + (idx % b.W) * sx, y = r.top + ((idx / b.W) | 0) * sy;
+      const [x, y] = at(front[i]);
       if (i < 26) b.glow.push(x, y);
       const roll = Math.random();
       if (roll < rate) {
